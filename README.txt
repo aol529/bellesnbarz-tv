@@ -8,6 +8,8 @@ Click Broadcast, allow the popup and move it to a second screen. Double-click fo
 
 For phone control on trusted private Wi-Fi, run python3 serve.py on the computer (Windows: py serve.py). Open the printed Phone URL on the phone and the Desktop URL on the computer, including #display. Use one controller. Keep the phone awake. If necessary use your computer’s Wi-Fi IP in the phone link. The display polls twice per second. HTTP is unencrypted and anyone with the link on the network can read and change the workout. Keep URLs out of recordings. Stop with Ctrl+C.
 
+If the phone shows a blank page or can't connect: serve.py says "Phone connected" when it works. If no phone connects within 20 seconds it explains what to check for your system. Phone and computer must share the same Wi-Fi (not guest Wi-Fi or mobile data). Windows: allow Python on private networks when asked. macOS: allow incoming connections for Python. Linux with a firewall (ufw or firewalld): serve.py prints the command that opens the port to your home Wi-Fi only and offers to run it (it asks for your password); it closes the port again when you stop with Ctrl+C. To use another port: PORT=8800 python3 serve.py.
+
 Session data and edited templates stay in the controller browser where storage is available. File and Wi-Fi sessions use separate storage. Completed sessions save automatically. Leaving a workout with logged sets saves a partial session. Intervals run separately from lifting sets. Exit intervals to return to lifting.
 
 Broadcast studio
