@@ -14,6 +14,8 @@ Phone remote: serve.py prints a QR code for the phone link; scan it with the pho
 
 OBS: Sources › + › Browser, URL = the Desktop link, width 1920, height 1080.
 
+Getting the phone into OBS (OBS has no phone camera built in): iPhone + Mac, Continuity Camera (macOS 13+, iOS 16+) as a Video Capture Device. Android + Windows 11, Phone Link's connected camera (Android 9+), shows as a webcam. Any phone + any computer, the DroidCam OBS app + its OBS plugin (dev47apps.com), Wi-Fi or cable. Android by cable, scrcpy --video-source=camera --no-control (Android 12+, USB debugging), added with Window Capture.
+
 Phone as the OBS camera: tap Studio › Close camera in this app first, or close the app. A phone lets only one app use its camera at a time, so the phone-camera feed in OBS stays black while this app holds it. The app now also closes its camera by itself when it goes to the background, unless a clip is recording.
 
 Session data and edited templates stay in the controller browser where storage is available. File and Wi-Fi sessions use separate storage. Completed sessions save automatically. Leaving a workout with logged sets saves a partial session. Intervals run separately from lifting sets. Exit intervals to return to lifting.

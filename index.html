@@ -99,11 +99,18 @@ meter::-webkit-meter-optimum-value{background:var(--lime)}
 <ol>
 <li><b>Get the files.</b> On the computer, open github.com/aol529/bellesnbarz-tv, then Code › Download ZIP, and unzip it.</li>
 <li><b>Start the remote.</b> Open a terminal in that folder and run <code>python3 serve.py</code> (Windows: <code>py serve.py</code>). Keep the window open while you train.</li>
-<li><b>Connect the phone.</b> Scan the QR code in the terminal with the phone camera and open it in Chrome. Bookmark it or add it to the Home screen: the link stays the same each time. If the computer's Wi-Fi address changes, scan again. If the phone can't connect, the terminal explains what to check after 20 seconds, and offers to open the firewall on Linux.</li>
+<li><b>Connect the phone.</b> Scan the QR code in the terminal with the phone camera and open it in the browser (Chrome on Android, Safari on iPhone). Bookmark it or add it to the Home screen: the link stays the same each time. If the computer's Wi-Fi address changes, scan again. If the phone can't connect, the terminal explains what to check after 20 seconds, and offers to open the firewall on Linux.</li>
 <li><b>Graphics in OBS.</b> Sources › + › Browser. URL: the Desktop link from the terminal. Width 1920, height 1080. Or open the Desktop link in a browser window and add it with Window Capture.</li>
 <li><b>Camera in OBS.</b> Sources › + › Video Capture Device for a webcam. Drag it to a corner over the graphics, or below them for a full-screen camera. <b>Using the phone as the camera?</b> First tap Studio › Close camera (or close the app): a phone lets only one app use its camera, so OBS shows nothing while this app holds it.</li>
 <li><b>Go live.</b> OBS Settings › Stream › YouTube, then Connect account (or paste the stream key from YouTube Studio › Create › Go live). Video: 1920×1080 or 1280×720, 30 fps. Press Start Streaming, then run the workout from the phone.</li>
 </ol>
+<p><b>Phone as your camera.</b> OBS has no phone camera built in. Pick the line that matches your phone and computer, then add the phone in OBS like a webcam (step 5). If the phone also runs this app, tap Studio › Close camera first: a phone lets only one app use its camera at a time.</p>
+<ul>
+<li><b>iPhone + Mac:</b> Continuity Camera (macOS 13 or later, iOS 16 or later). Put the iPhone near the Mac, then in OBS add a Video Capture Device and pick the iPhone.</li>
+<li><b>Android + Windows 11:</b> in the Phone Link app, turn on using the phone as a connected camera (Android 9 or later). It then shows up in OBS as a webcam.</li>
+<li><b>Any phone + any computer:</b> the DroidCam OBS app on the phone (Play Store or App Store) and its OBS plugin from dev47apps.com. It works over Wi-Fi or a cable on Windows, Mac and Linux.</li>
+<li><b>Android + cable, for confident users:</b> scrcpy (github.com/Genymobile/scrcpy, Android 12 or later, USB debugging on): <code>scrcpy --video-source=camera --no-control</code>, then add that window to OBS with Window Capture.</li>
+</ul>
 <p><b>Keep it private:</b> anyone on your Wi-Fi with the link can change the workout. Never show the terminal or the links on stream. If one was shown, run <code>python3 serve.py --new-link</code>, then scan again and update the OBS Browser Source. Ask people before they appear on camera.</p>
 </details></div>
 <div id=viewProgress hidden><details id=progressPanel><summary>Progress & personal records</summary>
