@@ -98,10 +98,14 @@ def close_firewall():
   if subprocess.run(['sudo','-n',*close[1:]],capture_output=True).returncode==0:print('Closed port',PORT,'again.')
   else:print('To close port',PORT,'again run:',' '.join(close))
 
+try:server=ThreadingHTTPServer(('',PORT),Handler)
+except OSError as e:
+ if e.errno not in (48,98,10048):raise   # "address already in use" on macOS, Linux, Windows
+ sys.exit('\nPort %d is already in use. serve.py is probably still running in another window:'
+  ' use that one, or stop it there with Ctrl+C and start again.\nTo run a second copy anyway: PORT=%d python3 serve.py'%(PORT,PORT+1))
 ip=local_ip()
 print('Phone: http://'+ip+':%d/'%PORT+key,'\nDesktop: http://localhost:%d/'%PORT+key+'#display',
  '\nKeep this window open while training. Stop with Ctrl+C.',flush=True)
-server=ThreadingHTTPServer(('',PORT),Handler)
 threading.Thread(target=help_if_no_phone,args=(ip,),daemon=True).start()
 try:server.serve_forever()
 except KeyboardInterrupt:pass
