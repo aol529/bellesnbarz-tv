@@ -72,6 +72,10 @@ public class MainActivity extends Activity {
   }
  }
  public class Files {
+  /** Screen stays on while a workout runs (the page asks; Wake Lock isn't in WebView). */
+  @JavascriptInterface public void awake(boolean on){
+   runOnUiThread(()->{if(on)getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);});
+  }
   @JavascriptInterface public void choose(String name){
    runOnUiThread(()->{
     if(selecting||!name.matches("BnB-[A-Za-z0-9-]+[.](json|mp4|webm)"))return;

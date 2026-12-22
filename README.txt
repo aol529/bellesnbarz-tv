@@ -19,6 +19,10 @@ Getting the phone into OBS (OBS has no phone camera built in): iPhone + Mac, Con
 
 Phone as the OBS camera: tap Studio › Close camera in this app first, or close the app. A phone lets only one app use its camera at a time, so the phone-camera feed in OBS stays black while this app holds it. The app now also closes its camera by itself when it goes to the background, unless a clip is recording.
 
+Clock buttons (Train), like the BnB app: −10 s / +10 s give the rest less or more time, and move intervals or the session clock back or forward. ⏮ restarts the rest, or goes to the start of the interval phase (the one before if it just began); ⏭ skips the rest or goes to the next phase. Sounds on this device (a switch, on by default): 3-2-1 beeps, a halfway double beep on rests and phases of 20 s or more, a rest-over tone and buzz (not when you skip it), a high beep for work and a low one for recover. Sounds play on the controller only, never on the display or bar. The screen stays on during a workout.
+
+Intervals: get ready, work, recover, rounds, sets, set rest and cool down, with presets Tabata, EMOM, 30/30, 40/20, Boxing 3×3 and Circuit. No recover straight before the finish or before a set rest.
+
 Timer buttons (Train): Stop and Restart act on the clock that is running, intervals first, then rest, then the whole workout. Stop ends it (stopping the workout saves logged sets as a partial session); Restart starts it again from the beginning (restarting the workout saves logged sets as partial, then starts a new one). Reset workout saves logged sets as partial and goes back to Ready.
 
 Session data and edited templates stay in the controller browser where storage is available. File and Wi-Fi sessions use separate storage. Completed sessions save automatically. Leaving a workout with logged sets saves a partial session. Intervals run separately from lifting sets. Exit intervals to return to lifting.

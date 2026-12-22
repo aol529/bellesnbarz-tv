@@ -8,7 +8,7 @@ d('s='+a('JSON.stringify(s)')+';refresh()')
 assert(d("$('exercise').textContent").includes('chin'))
 a("$('pauseBtn').onclick();$('pauseBtn').onclick();$('undo').onclick()")
 assert.equal(a("$('kg').value"),30)
-a("$('work').value=20;$('off').value=10;$('rounds').value=8;$('hi').onclick()")
+a("$('work').value=20;$('off').value=10;$('rounds').value=8;$('prep').value=0;$('isets').value=1;$('setrest').value=0;$('cool').value=0;$('hi').onclick()")
 assert.equal(a("$('move').textContent"),'Work')
 a("$('action').onclick();$('rest').value=0;for(let j=0;j<24;j++)$('action').onclick()")
 assert(a('s.finish'))
@@ -49,6 +49,34 @@ assert(b("$('stage').innerHTML.includes('frame solo')"))
 b("s.h=[{r:5,kg:''},{r:5,kg:''},{r:5,kg:''}];last='';refresh()")
 assert(!b("$('stage').innerHTML.includes('frame solo')"))
 console.log('bar passed')
+// Interval phases match the BnB app's timer: no recover before the finish or before a set rest
+let ph=a("JSON.stringify(phases([45,15,3,0,10,2,90,30]).map(p=>p[0]+p[1]))")
+assert.equal(ph,JSON.stringify(['Get ready10','Work45','Recover15','Work45','Recover15','Work45','Set rest90','Work45','Recover15','Work45','Recover15','Work45','Cool down30']))
+assert.equal(a("phases([20,10,8,0]).total"),8*20+7*10)
+// Presets fill the form
+a("$('preset').onchange({target:{value:'Circuit'}})");assert.equal(a("[$('work').value,$('isets').value,$('setrest').value].join()"),'45,3,90')
+// Player buttons: rest −10/+10 and skip; intervals next/back; session +10
+a("restart(1);$('action').onclick();$('rest').value=60;$('action').onclick()")
+a("$('plus10').onclick()");assert(a("s.end-Date.now()>68000"))
+a("$('minus10').onclick();$('minus10').onclick()");assert(a("s.end-Date.now()<51000"))
+a("$('fwd').onclick()");assert.equal(a("s.end"),0)
+assert(a("$('back').disabled&&!$('plus10').disabled"))
+a("$('work').value=20;$('off').value=10;$('rounds').value=2;$('prep').value=5;$('isets').value=1;$('setrest').value=0;$('cool').value=0;$('hi').onclick()")
+assert.equal(a("$('move').textContent"),'Get ready')
+a("$('fwd').onclick()");assert.equal(a("$('move').textContent"),'Work')
+a("$('fwd').onclick()");assert.equal(a("$('move').textContent"),'Recover')
+a("$('back').onclick()");assert.equal(a("$('move').textContent"),'Work')   // just begun: back to the phase before
+a("$('fwd').onclick()");assert.equal(a("$('move').textContent"),'Recover')
+a("s.int[3]-=5000;$('back').onclick()");assert.equal(a("$('move').textContent"),'Recover')
+a("$('fwd').onclick();$('fwd').onclick()");assert.equal(a("$('move').textContent"),'Done')
+a("$('action').onclick()")   // exit intervals
+let st=a("s.start");a("$('plus10').onclick()");assert.equal(a("s.start"),st-10000)
+// Sound cues: rest that runs out beeps; a skipped one doesn't (count tones)
+a("var tones=[];tone=(f)=>tones.push(f);lastCue={key:'',left:0}")
+a("cues('r3',1,60,'');cues('',0,0,'')");assert.equal(a("tones.join()"),'880')
+a("tones=[];cues('r4',30,60,'');cues('',0,0,'')");assert.equal(a("tones.join()"),'')
+a("tones=[];cues('r5',4,60,'');cues('r5',3,60,'');cues('r5',3,60,'');cues('r5',2,60,'')");assert.equal(a("tones.join()"),'660,660')
+console.log('interval timer, player buttons and sounds passed')
 ;(async()=>{
 a(`
 let marks=[],files=[],ended=0

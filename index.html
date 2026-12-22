@@ -54,6 +54,8 @@ section{border:1px solid #3e4548;background:linear-gradient(115deg,#22292c,#181c
 .bar #cur{display:block;position:absolute;top:0;height:100%;background:#ffffffb8;animation:glow 1.6s ease-in-out infinite alternate}
 @keyframes glow{from{opacity:.45}}
 .bar #deck{display:none!important}
+.player button{flex:1;min-width:0;padding-left:4px;padding-right:4px}.snd{display:flex;gap:8px;align-items:center;margin:10px 0 0;font-size:14px;color:#c8ced2}.snd input{width:auto;accent-color:var(--lime)}
+.ints{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:10px 0}
 @keyframes slide{from{opacity:.4;transform:translateY(.5cqw)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:580px){body{padding:12px}header{margin-bottom:14px}header b{font-size:18px}button,select{padding:10px;font-size:14px}section,details{padding:14px}#action{flex-basis:100%}nav button{flex:1}article{font-size:14px;padding:12px 6px}#fields{gap:6px}}
@@ -102,8 +104,8 @@ meter::-webkit-meter-optimum-value{background:var(--lime)}
 <nav id=tabs aria-label="Workspace"><button id=tabTrain>Train</button><button id=tabPlan>Plan</button><button id=tabStudio>Studio</button><button id=tabProgress>Progress</button><button id=tabHistory>History</button></nav><div role=status id=fileStatus></div><div class=row><select id=day></select><small>Session <span id=elapsed>00:00</span></small></div>
 <div id=warning role=alert></div><div id=viewTrain hidden><section><div class=row><small id=phase></small><strong id=clock></strong></div><h1 id=move></h1>
 <div id=previous></div><div id=fields class=row><label>Reps<input id=reps type=number min=1 max=999 required></label><label>Load · kg<input id=kg type=number min=0 max=100000 step=any placeholder="—"></label><label>Rest · s<input id=rest type=number min=0 max=3600 required></label></div>
-<nav><button class=primary id=action></button><button id=pauseBtn>Pause</button><button id=undo>Undo</button></nav><nav aria-label="Timer"><button id=tStop>Stop</button><button id=tRestart>Restart</button><button id=tReset>Reset workout</button></nav><p id=next></p><progress id=bar></progress></section>
-<details><summary>Intervals</summary><p>Work / recovery in seconds, then rounds. Uses a separate clock during your session.</p><div class=row><input aria-label=Work id=work value=20 type=number style="width:26%"><input aria-label=Recovery id=off value=10 type=number style="width:26%"><input aria-label=Rounds id=rounds value=8 type=number style="width:26%"></div><nav><button id=hi>Start intervals</button></nav></details>
+<nav><button class=primary id=action></button><button id=undo>Undo</button></nav><nav aria-label="Clock" class=player><button id=minus10 aria-label="10 seconds less">−10 s</button><button id=back aria-label="Back">⏮︎</button><button id=pauseBtn>Pause</button><button id=fwd aria-label="Next">⏭︎</button><button id=plus10 aria-label="10 seconds more">+10 s</button></nav><label class=snd><input type=checkbox id=sound> Sounds on this device</label><nav aria-label="Timer"><button id=tStop>Stop</button><button id=tRestart>Restart</button><button id=tReset>Reset workout</button></nav><p id=next></p><progress id=bar></progress></section>
+<details><summary>Intervals</summary><p>Timed work and recovery with its own clock; your sets wait. Same setup as the BnB app's timer.</p><label>Preset <select id=preset><option value="">Custom</option></select></label><div class="ints"><label>Get ready · s<input id=prep type=number min=0 max=600 value=10></label><label>Work · s<input id=work type=number min=1 max=3600 value=20></label><label>Recover · s<input id=off type=number min=0 max=3600 value=10></label><label>Rounds<input id=rounds type=number min=1 max=100 value=8></label><label>Sets<input id=isets type=number min=1 max=20 value=1></label><label>Set rest · s<input id=setrest type=number min=0 max=3600 value=0></label><label>Cool down · s<input id=cool type=number min=0 max=3600 value=0></label></div><nav><button id=hi>Start intervals</button></nav></details>
 <div class=row><h2>Workout order</h2><small id=count></small></div><div id=list></div>
 <details><summary>Set log</summary><div id=log></div></details></div>
 <div id=viewPlan hidden><details id=editor><summary>Edit workout</summary><p>One exercise per line. Enter block, exercise, sets and reps separated by commas. Exercises in a block alternate each round.</p><textarea id=plan rows=7></textarea><button id=save>Save & restart</button> <button id=reset>Restart session</button></details>
@@ -164,12 +166,19 @@ if(!tv)$('preview').append($('stage'))
 function queue(){q=[];let groups=new Map
 for(let line of s.plans[s.d].trim().split('\n')){let [b,n,k,r]=line.split(',').map(x=>x.trim());if(!groups.has(b))groups.set(b,[]);groups.get(b).push({b,n,k:+k,r:+r})}
 for(let g of groups.values())for(let j=1;j<=Math.max(...g.map(x=>x.k));j++)for(let x of g)if(j<=x.k)q.push({...x,j})}
+// Interval plan [work, recover, rounds, start ms, get ready, sets, set rest, cool down], as in the BnB app's timer:
+// no recover straight before the finish or before the longer rest between sets.
+function phases(v){let [w,r,c,,p=0,n=1,sr=0,cd=0]=v,out=[];if(p)out.push(['Get ready',p,0,1])
+ for(let k=1;k<=n;k++){for(let j=1;j<=c;j++){out.push(['Work',w,j,k]);let lastIn=j===c,lastAll=lastIn&&k===n;if(r&&!lastAll&&!(lastIn&&sr))out.push(['Recover',r,j,k])}if(k<n&&sr)out.push(['Set rest',sr,c,k])}
+ if(cd)out.push(['Cool down',cd,c,n]);let at=0;for(let ph of out){ph.push(at);at+=ph[1]}out.total=at;return out}
+function where(v,ms){let list=phases(v);for(let [i,ph] of list.entries())if(ms<(ph[4]+ph[1])*1000)return {list,i,ph,left:Math.ceil(((ph[4]+ph[1])*1000-ms)/1000)};return {list,i:list.length,done:true}}
 const fmt=t=>[Math.floor(t/60),t%60].map(x=>String(x).padStart(2,'0')).join(':')
 function render(){
 queue();let i=s.h.length,x=s.stopped?undefined:q[i],next=s.stopped?undefined:q[i+1],now=s.paused||s.finish||(Date.now()+(s.skew||0)),elapsed=s.start?Math.max(0,Math.floor((now-s.start)/1000)):0,left=Math.max(0,Math.ceil((s.end-now)/1000)),interval=s.int
 let phase=x?'Block '+x.b+' · Set '+x.j+' / '+x.k:s.stopped?'Workout stopped':'Session complete',name=x?.n||(s.stopped?'Workout stopped':'Workout complete'),sub=next?'Next · '+next.n:'Final set'
 if(left){phase='Rest · '+phase;name='Next · '+name;sub='Target · '+x.r+' reps'}
-if(interval){let [a,b,c,start]=interval,t=Math.max(0,Math.floor((now-start)/1000)),j=Math.floor(t/(a+b)),p=t%(a+b);if(j>=c){phase='Intervals complete';left=0;name='Done'}else{phase='Round '+(j+1)+' / '+c;left=p<a?a-p:a+b-p;name=p<a?'Work':'Recover'}sub='Resume · '+x.n}
+let cueKey=left?'r'+i:'',cueLen=left?s.r:0
+if(interval){let at=where(interval,Math.max(0,now-interval[3])),n=interval[5]||1;if(at.done){phase='Intervals complete';left=0;name='Done';cueKey='idone'}else{let [k,len,j,set]=at.ph;phase=(k==='Get ready'?'Starting':'Round '+j+' / '+interval[2])+(n>1?' · Set '+set+' / '+n:'');left=at.left;name=k;cueKey='i'+at.i;cueLen=len}sub='Resume · '+x.n}
 if(!x)sub=s.stopped?i+' of '+q.length+' sets logged':'All sets logged';if(s.paused)phase='Paused · '+phase
 let clock=fmt(left||elapsed),count=i+' / '+q.length+' sets'
 let accent=s.color||'#ceff57'
@@ -213,7 +222,31 @@ $('action').textContent=interval?'Exit intervals':left?'Skip rest':!x?'Restart':
 $('action').disabled=!!s.paused;$('pauseBtn').disabled=!s.start||!x;$('pauseBtn').textContent=s.paused?'Resume':'Pause';$('undo').disabled=!i||!!interval||!!s.paused;$('hi').disabled=!x||!!interval||!!left||!!s.paused
 let what=interval?'intervals':left?'rest':'workout';$('tStop').textContent='Stop '+what;$('tRestart').textContent='Restart '+what
 $('tStop').disabled=!s.start||!!s.finish;$('tRestart').disabled=!s.start;$('tReset').disabled=!s.start
+let clockOn=!!s.start&&!s.finish;$('minus10').disabled=$('plus10').disabled=!clockOn;$('back').disabled=$('fwd').disabled=!clockOn||!(interval||left)
+cues(cueKey,left,cueLen,name);keepAwake(clockOn)
 }
+// Sounds: Web Audio beeps on the controller only (the display stays quiet, so a stream doesn't hear them twice).
+let audio=null,lastCue={key:'',left:0},wakeWanted=null,wake=null
+const soundOn=()=>{try{return localStorage.getItem('bnbSound')!=='off'}catch{return true}}
+function unlockAudio(){try{if(!audio&&window.AudioContext)audio=new AudioContext();if(audio?.state==='suspended')audio.resume()}catch{}}
+function tone(f,ms,when=0){if(!audio)return;let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+when;o.frequency.value=f;o.connect(g);g.connect(audio.destination)
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+ms/1000);o.start(t);o.stop(t+ms/1000+.05)}
+function buzz(){try{window.navigator?.vibrate?.([300,120,300])}catch{}}
+function cues(key,left,len,kind){
+ let was=lastCue;lastCue={key,left,half:was.key===key?was.half:left<=len/2}   // joined past halfway: no late halfway beep
+ if(tv||s.paused||!soundOn())return
+ if(key!==was.key){
+  if(was.key[0]==='r'&&was.left<=1&&key[0]!=='r'&&key[0]!=='i'){tone(880,700);buzz()}          // rest ran out (a skip is silent)
+  else if(key==='idone'&&was.key[0]==='i'){tone(880,200);tone(880,200,.28);tone(1175,800,.56);buzz()}
+  else if(key[0]==='i'&&key!=='idone')kind==='Work'?tone(1175,450):tone(587,450)
+  return}
+ if(left!==was.left&&left>=1&&left<=3&&len>=6)tone(660,130)
+ if(len>=20&&left>0&&left<=len/2&&!lastCue.half){lastCue.half=1;tone(784,110);tone(784,110,.2)}}
+// Keep the screen on during a workout: Wake Lock in browsers, a window flag in the Android app.
+function keepAwake(on){if(on===wakeWanted)return;wakeWanted=on
+ try{window.BnbFiles?.awake?.(on)}catch{}
+ let nav=window.navigator;if(on&&nav?.wakeLock&&!wake)nav.wakeLock.request('screen').then(l=>{wake=l;l.onrelease=()=>{wake=null}}).catch(()=>{})
+ if(!on&&wake){wake.release();wake=null}}
 function refresh(){
 render();if(tv)return
 $('day').value=s.d;$('plan').value=s.plans[s.d];$('rest').value=s.r
@@ -379,7 +412,35 @@ $('tRestart').onclick=()=>{let t=s.paused||Date.now()
  if(s.end>t&&!s.finish){s.end=t+s.r*1000;return commit()}
  let old=s;restart();if(s!==old){s.start=Date.now();s.sid=String(s.start);commit()}}
 $('tReset').onclick=()=>restart()
-$('hi').onclick=()=>{let a=['work','off','rounds'].map(id=>+$(id).value);if(a.some(v=>!Number.isInteger(v)||v<1||v>3600))return alert('Enter whole numbers from 1 to 3600');s.start||=Date.now();s.sid??=String(s.start);s.int=[...a,Date.now()];commit()}
+const intIds=['work','off','rounds','prep','isets','setrest','cool'],intLim=[[1,3600],[0,3600],[1,100],[0,600],[1,20],[0,3600],[0,3600]]
+const presets={Tabata:[20,10,8,10,1,0,0],EMOM:[60,0,10,10,1,0,0],'30/30':[30,30,10,10,1,0,0],'40/20':[40,20,8,10,1,0,0],'Boxing 3×3':[180,60,3,15,1,0,0],Circuit:[45,15,6,10,3,90,0]}
+Object.keys(presets).forEach(k=>$('preset').add(new Option(k,k)))
+$('preset').onchange=e=>{let v=presets[e.target.value];if(v)intIds.forEach((id,j)=>$(id).value=v[j])}
+intIds.forEach(id=>$(id).oninput=()=>$('preset').value='')
+$('hi').onclick=()=>{unlockAudio();let v=intIds.map(id=>+$(id).value)
+ if(v.some((n,j)=>!Number.isInteger(n)||n<intLim[j][0]||n>intLim[j][1]))return alert('Whole numbers: work 1–3600 s, rounds 1–100, sets 1–20, get ready up to 600 s, other times 0–3600 s.')
+ s.start||=Date.now();s.sid??=String(s.start);let [w,r,c,p,n,sr,cd]=v;s.int=[w,r,c,Date.now(),p,n,sr,cd];commit()}
+// Music-player buttons, as in the BnB app. They act on intervals, else the rest, else the session clock.
+// −10/+10: rest gets less/more time; intervals and the session move back/forward in time.
+function jump(sec){let t=s.paused||Date.now()
+ if(s.int&&!s.finish)s.int[3]=Math.min(t,s.int[3]-sec*1000)
+ else if(s.end>t)s.end=Math.max(t+1000,s.end+sec*1000)
+ else if(s.start&&!s.finish)s.start=Math.min(t,s.start-sec*1000)
+ else return
+ commit(true)}
+// ⏮ start of this phase (or the one before if just begun), ⏭ next phase. Rest: ⏮ restarts it, ⏭ skips it.
+function step(dir){let t=s.paused||Date.now()
+ if(s.int&&!s.finish){let list=phases(s.int),ms=t-s.int[3],at=where(s.int,ms),i=at.i
+  let to=dir>0?Math.min(i+1,list.length):(!at.done&&ms-at.ph[4]*1000>2000?i:Math.max(0,i-1))
+  s.int[3]=t-(to<list.length?list[to][4]:list.total)*1000}
+ else if(s.end>t)s.end=dir>0?0:t+s.r*1000
+ else return
+ commit()}
+$('minus10').onclick=()=>jump(-10);$('plus10').onclick=()=>jump(10);$('back').onclick=()=>step(-1);$('fwd').onclick=()=>step(1)
+try{$('sound').checked=soundOn()}catch{}
+$('sound').onchange=e=>{try{localStorage.setItem('bnbSound',e.target.checked?'on':'off')}catch{};if(e.target.checked){unlockAudio();tone(660,130)}}
+window.addEventListener('pointerdown',unlockAudio)
+window.addEventListener('visibilitychange',()=>{if(!document.hidden&&wakeWanted){wakeWanted=null;render()}})
 commit()}
 // Local media stays in the window that starts it.
 const screenMix=$('mix'), video=$('lens'), ctx=screenMix.getContext('2d')
