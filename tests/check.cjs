@@ -44,6 +44,10 @@ a("$('action').onclick();$('rest').value=60;$('action').onclick()")
 b('s='+a('JSON.stringify(s)')+';refresh()')
 assert.equal(b("$('timerLabel').textContent"),'Rest')
 assert(/^0[01]:[0-5]\d$/.test(b("$('time').textContent"))&&b("$('sesh').textContent").startsWith('Session '))
+b("s.plans=[...s.plans];s.plans[s.d]='A,Back squat,3,5\\nB,Bench press,3,8\\nB,Chin-up,3,8';s.h=[];s.end=0;s.int=0;last='';refresh()")
+assert(b("$('stage').innerHTML.includes('frame solo')"))
+b("s.h=[{r:5,kg:''},{r:5,kg:''},{r:5,kg:''}];last='';refresh()")
+assert(!b("$('stage').innerHTML.includes('frame solo')"))
 console.log('bar passed')
 ;(async()=>{
 a(`
