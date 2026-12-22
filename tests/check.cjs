@@ -39,7 +39,11 @@ console.log('timer buttons passed')
 let b=app('#bar')
 b('s='+a('JSON.stringify(s)')+';refresh()')
 assert.equal(b("document.body.className"),'tv bar')
-assert.equal(b("$('time').textContent"),a("$('time').textContent"))
+assert.equal(b("$('timerLabel').textContent"),'Next rest')
+a("$('action').onclick();$('rest').value=60;$('action').onclick()")
+b('s='+a('JSON.stringify(s)')+';refresh()')
+assert.equal(b("$('timerLabel').textContent"),'Rest')
+assert(/^0[01]:[0-5]\d$/.test(b("$('time').textContent"))&&b("$('sesh').textContent").startsWith('Session '))
 console.log('bar passed')
 ;(async()=>{
 a(`
