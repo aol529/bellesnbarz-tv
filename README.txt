@@ -18,6 +18,8 @@ Getting the phone into OBS (OBS has no phone camera built in): iPhone + Mac, Con
 
 Phone as the OBS camera: tap Studio › Close camera in this app first, or close the app. A phone lets only one app use its camera at a time, so the phone-camera feed in OBS stays black while this app holds it. The app now also closes its camera by itself when it goes to the background, unless a clip is recording.
 
+Timer buttons (Train): Stop and Restart act on the clock that is running, intervals first, then rest, then the whole workout. Stop ends it (stopping the workout saves logged sets as a partial session); Restart starts it again from the beginning (restarting the workout saves logged sets as partial, then starts a new one). Reset workout saves logged sets as partial and goes back to Ready.
+
 Session data and edited templates stay in the controller browser where storage is available. File and Wi-Fi sessions use separate storage. Completed sessions save automatically. Leaving a workout with logged sets saves a partial session. Intervals run separately from lifting sets. Exit intervals to return to lifting.
 
 Broadcast studio

@@ -81,7 +81,7 @@ meter::-webkit-meter-optimum-value{background:var(--lime)}
 <nav id=tabs aria-label="Workspace"><button id=tabTrain>Train</button><button id=tabPlan>Plan</button><button id=tabStudio>Studio</button><button id=tabProgress>Progress</button><button id=tabHistory>History</button></nav><div role=status id=fileStatus></div><div class=row><select id=day></select><small>Session <span id=elapsed>00:00</span></small></div>
 <div id=warning role=alert></div><div id=viewTrain hidden><section><div class=row><small id=phase></small><strong id=clock></strong></div><h1 id=move></h1>
 <div id=previous></div><div id=fields class=row><label>Reps<input id=reps type=number min=1 max=999 required></label><label>Load · kg<input id=kg type=number min=0 max=100000 step=any placeholder="—"></label><label>Rest · s<input id=rest type=number min=0 max=3600 required></label></div>
-<nav><button class=primary id=action></button><button id=pauseBtn>Pause</button><button id=undo>Undo</button></nav><p id=next></p><progress id=bar></progress></section>
+<nav><button class=primary id=action></button><button id=pauseBtn>Pause</button><button id=undo>Undo</button></nav><nav aria-label="Timer"><button id=tStop>Stop</button><button id=tRestart>Restart</button><button id=tReset>Reset workout</button></nav><p id=next></p><progress id=bar></progress></section>
 <details><summary>Intervals</summary><p>Work / recovery in seconds, then rounds. Uses a separate clock during your session.</p><div class=row><input aria-label=Work id=work value=20 type=number style="width:26%"><input aria-label=Recovery id=off value=10 type=number style="width:26%"><input aria-label=Rounds id=rounds value=8 type=number style="width:26%"></div><nav><button id=hi>Start intervals</button></nav></details>
 <div class=row><h2>Workout order</h2><small id=count></small></div><div id=list></div>
 <details><summary>Set log</summary><div id=log></div></details></div>
@@ -144,11 +144,11 @@ for(let line of s.plans[s.d].trim().split('\n')){let [b,n,k,r]=line.split(',').m
 for(let g of groups.values())for(let j=1;j<=Math.max(...g.map(x=>x.k));j++)for(let x of g)if(j<=x.k)q.push({...x,j})}
 const fmt=t=>[Math.floor(t/60),t%60].map(x=>String(x).padStart(2,'0')).join(':')
 function render(){
-queue();let i=s.h.length,x=q[i],next=q[i+1],now=s.paused||s.finish||(Date.now()+(s.skew||0)),elapsed=s.start?Math.max(0,Math.floor((now-s.start)/1000)):0,left=Math.max(0,Math.ceil((s.end-now)/1000)),interval=s.int
-let phase=x?'Block '+x.b+' · Set '+x.j+' / '+x.k:'Session complete',name=x?.n||'Workout complete',sub=next?'Next · '+next.n:'Final set'
+queue();let i=s.h.length,x=s.stopped?undefined:q[i],next=s.stopped?undefined:q[i+1],now=s.paused||s.finish||(Date.now()+(s.skew||0)),elapsed=s.start?Math.max(0,Math.floor((now-s.start)/1000)):0,left=Math.max(0,Math.ceil((s.end-now)/1000)),interval=s.int
+let phase=x?'Block '+x.b+' · Set '+x.j+' / '+x.k:s.stopped?'Workout stopped':'Session complete',name=x?.n||(s.stopped?'Workout stopped':'Workout complete'),sub=next?'Next · '+next.n:'Final set'
 if(left){phase='Rest · '+phase;name='Next · '+name;sub='Target · '+x.r+' reps'}
 if(interval){let [a,b,c,start]=interval,t=Math.max(0,Math.floor((now-start)/1000)),j=Math.floor(t/(a+b)),p=t%(a+b);if(j>=c){phase='Intervals complete';left=0;name='Done'}else{phase='Round '+(j+1)+' / '+c;left=p<a?a-p:a+b-p;name=p<a?'Work':'Recover'}sub='Resume · '+x.n}
-if(!x)sub='All sets logged';if(s.paused)phase='Paused · '+phase
+if(!x)sub=s.stopped?i+' of '+q.length+' sets logged':'All sets logged';if(s.paused)phase='Paused · '+phase
 let clock=fmt(left||elapsed),count=i+' / '+q.length+' sets'
 let accent=s.color||'#ceff57'
 document.body.style.setProperty('--lime',accent)
@@ -178,9 +178,11 @@ if(!tv){$('color').value=accent;$('loadToggle').textContent=s.show?'Hide last lo
 $('time').textContent=clock
 $('time').style.fontSize=clock.length>5?'8cqw':'11cqw'
 if(tv)return
-$('phase').textContent=phase;$('move').textContent=name;$('elapsed').textContent=fmt(elapsed);$('clock').textContent=clock;$('next').textContent=x?sub:'All sets logged';$('count').textContent=count;$('bar').value=i/q.length
+$('phase').textContent=phase;$('move').textContent=name;$('elapsed').textContent=fmt(elapsed);$('clock').textContent=clock;$('next').textContent=x?sub:s.stopped?sub:'All sets logged';$('count').textContent=count;$('bar').value=i/q.length
 $('action').textContent=interval?'Exit intervals':left?'Skip rest':!x?'Restart':s.start?'Complete set':'Start workout'
 $('action').disabled=!!s.paused;$('pauseBtn').disabled=!s.start||!x;$('pauseBtn').textContent=s.paused?'Resume':'Pause';$('undo').disabled=!i||!!interval||!!s.paused;$('hi').disabled=!x||!!interval||!!left||!!s.paused
+let what=interval?'intervals':left?'rest':'workout';$('tStop').textContent='Stop '+what;$('tRestart').textContent='Restart '+what
+$('tStop').disabled=!s.start||!!s.finish;$('tRestart').disabled=!s.start;$('tReset').disabled=!s.start
 }
 function refresh(){
 render();if(tv)return
@@ -210,7 +212,7 @@ function archive(partial=false){
   journal.sessions.splice(index,1)
  }else if(s.h.length){
   let end=s.finish||s.paused||Date.now()
-  let entry={id:s.sid,d:s.d,end,seconds:Math.max(0,Math.floor((end-s.start)/1000)),complete:!!s.finish,
+  let entry={id:s.sid,d:s.d,end,seconds:Math.max(0,Math.floor((end-s.start)/1000)),complete:!!s.finish&&!s.stopped,
    sets:s.h.map((v,i)=>({n:q[i].n,b:q[i].b,j:q[i].j,target:q[i].r,r:v.r,kg:v.kg===''?null:Number(v.kg)}))}
   if(index>=0)journal.sessions[index]=entry
   else journal.sessions.unshift(entry)
@@ -334,7 +336,18 @@ $('day').onchange=e=>restart(+e.target.value);$('reset').onclick=()=>restart()
 $('save').onclick=()=>{let p=$('plan').value.trim(),lines=p.split('\n');if(lines.length>40||lines.some(l=>{let a=l.split(',').map(v=>v.trim());return a.length!==4||!/^\w{1,3}$/.test(a[0])||!a[1]||a[1].length>40||!/^([1-9]|1\d|20)$/.test(a[2])||!/^\d{1,3}$/.test(a[3])||+a[3]<1}))return alert('Use up to 40 lines like A,Squat,4,10. Maximum 20 sets and 40 characters per name.');restart(s.d,p)}
 $('action').onclick=()=>{let t=Date.now();if(s.int)delete s.int;else if(s.end>t)s.end=0;else if(s.finish)return restart();else if(!s.start){s.start=t;s.sid=String(t)}else{for(let id of ['reps','kg','rest'])if(!$(id).reportValidity())return;s.r=+$('rest').value;s.h.push({r:+$('reps').value,kg:$('kg').value});if(s.h.length===q.length)s.finish=t;else s.end=t+s.r*1000}commit()}
 $('pauseBtn').onclick=()=>{let t=Date.now();if(s.paused){let delta=t-s.paused;s.start+=delta;s.end+=delta;if(s.int)s.int[3]+=delta;s.paused=0}else s.paused=t;commit()}
-$('undo').onclick=()=>{let v=s.h.pop();s.finish=s.end=0;commit();$('reps').value=v.r;$('kg').value=v.kg}
+$('undo').onclick=()=>{let v=s.h.pop();s.finish=s.end=s.stopped=0;commit();$('reps').value=v.r;$('kg').value=v.kg}
+// Timer buttons act on the clock that is running: intervals, then rest, then the whole workout.
+$('tStop').onclick=()=>{let t=Date.now()
+ if(s.int)delete s.int
+ else if(s.end>(s.paused||t))s.end=0
+ else{if(!confirm('Stop this workout? Logged sets are saved as a partial session.'))return;s.finish=s.paused||t;s.paused=0;s.end=0;s.stopped=1}
+ commit()}
+$('tRestart').onclick=()=>{let t=s.paused||Date.now()
+ if(s.int&&!s.finish){s.int[3]=t;return commit()}
+ if(s.end>t&&!s.finish){s.end=t+s.r*1000;return commit()}
+ let old=s;restart();if(s!==old){s.start=Date.now();s.sid=String(s.start);commit()}}
+$('tReset').onclick=()=>restart()
 $('hi').onclick=()=>{let a=['work','off','rounds'].map(id=>+$(id).value);if(a.some(v=>!Number.isInteger(v)||v<1||v>3600))return alert('Enter whole numbers from 1 to 3600');s.start||=Date.now();s.sid??=String(s.start);s.int=[...a,Date.now()];commit()}
 commit()}
 // Local media stays in the window that starts it.

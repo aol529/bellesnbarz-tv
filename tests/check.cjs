@@ -23,6 +23,19 @@ assert.equal(d("s.color"),'#69dcff')
 a("restart(0,'A,Barbell between legs static split squat,3,8')")
 assert.equal(a("$('exercise').style.fontSize"),'3.6cqw')
 console.log('studio passed')
+// Timer buttons: stop/restart rest, intervals and the workout; reset clears to Ready
+a("restart(1);$('action').onclick();$('rest').value=90;$('action').onclick()")
+assert.equal(a("$('tStop').textContent"),'Stop rest')
+a("s.end=Date.now()+5000;$('tRestart').onclick()");assert(a("s.end-Date.now()>85000"))
+a("$('tStop').onclick()");assert.equal(a("s.end"),0);assert.equal(a("$('tStop').textContent"),'Stop workout')
+a("$('hi').onclick();s.int[3]-=60000;$('tRestart').onclick()");assert(a("Date.now()-s.int[3]<1000"))
+a("$('tStop').onclick()");assert(a("!s.int"))
+let sid=a("s.sid")
+a("$('tStop').onclick()");assert(a("s.stopped&&s.finish"));assert.equal(a("$('move').textContent"),'Workout stopped');assert.equal(a("$('action').textContent"),'Restart')
+assert(a(`journal.sessions.some(v=>v.id==='${sid}'&&!v.complete&&v.sets.length===1)`))
+a("$('tRestart').onclick()");assert(a("s.start&&!s.finish&&!s.stopped&&s.h.length===0&&s.sid!=='"+sid+"'"))
+a("$('action').onclick();$('tReset').onclick()");assert(a("!s.start&&!s.h.length"));assert(a("$('tStop').disabled&&$('tReset').disabled"))
+console.log('timer buttons passed')
 ;(async()=>{
 a(`
 let marks=[],files=[],ended=0
