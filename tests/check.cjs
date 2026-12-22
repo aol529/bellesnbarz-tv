@@ -76,6 +76,9 @@ a("var tones=[];tone=(f)=>tones.push(f);lastCue={key:'',left:0}")
 a("cues('r3',1,60,'');cues('',0,0,'')");assert.equal(a("tones.join()"),'880')
 a("tones=[];cues('r4',30,60,'');cues('',0,0,'')");assert.equal(a("tones.join()"),'')
 a("tones=[];cues('r5',4,60,'');cues('r5',3,60,'');cues('r5',3,60,'');cues('r5',2,60,'')");assert.equal(a("tones.join()"),'660,660')
+// A jump past halfway is silent; restarting the rest brings the halfway beep back
+a("tones=[];cues('r6',50,60,'');lastCue.moved=1;cues('r6',10,60,'');cues('r6',9,60,'')");assert.equal(a("tones.join()"),'')
+a("lastCue.moved=1;cues('r6',60,60,'');cues('r6',30,60,'')");assert.equal(a("tones.join()"),'784,784')
 console.log('interval timer, player buttons and sounds passed')
 ;(async()=>{
 a(`

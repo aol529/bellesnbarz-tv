@@ -233,7 +233,8 @@ function tone(f,ms,when=0){if(!audio)return;let o=audio.createOscillator(),g=aud
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+ms/1000);o.start(t);o.stop(t+ms/1000+.05)}
 function buzz(){try{window.navigator?.vibrate?.([300,120,300])}catch{}}
 function cues(key,left,len,kind){
- let was=lastCue;lastCue={key,left,half:was.key===key?was.half:left<=len/2}   // joined past halfway: no late halfway beep
+ // A new phase, or a manual jump (±10 s, ⏮, Restart): past halfway already means no halfway beep.
+ let was=lastCue;lastCue={key,left,half:was.key===key&&!was.moved?was.half:left<=len/2}
  if(tv||s.paused||!soundOn())return
  if(key!==was.key){
   if(was.key[0]==='r'&&was.left<=1&&key[0]!=='r'&&key[0]!=='i'){tone(880,700);buzz()}          // rest ran out (a skip is silent)
@@ -409,7 +410,7 @@ $('tStop').onclick=()=>{let t=Date.now()
  commit()}
 $('tRestart').onclick=()=>{let t=s.paused||Date.now()
  if(s.int&&!s.finish){s.int[3]=t;return commit()}
- if(s.end>t&&!s.finish){s.end=t+s.r*1000;return commit()}
+ if(s.end>t&&!s.finish){s.end=t+s.r*1000;lastCue.moved=1;return commit()}
  let old=s;restart();if(s!==old){s.start=Date.now();s.sid=String(s.start);commit()}}
 $('tReset').onclick=()=>restart()
 const intIds=['work','off','rounds','prep','isets','setrest','cool'],intLim=[[1,3600],[0,3600],[1,100],[0,600],[1,20],[0,3600],[0,3600]]
@@ -427,7 +428,7 @@ function jump(sec){let t=s.paused||Date.now()
  else if(s.end>t)s.end=Math.max(t+1000,s.end+sec*1000)
  else if(s.start&&!s.finish)s.start=Math.min(t,s.start-sec*1000)
  else return
- commit(true)}
+ lastCue.moved=1;commit(true)}
 // ⏮ start of this phase (or the one before if just begun), ⏭ next phase. Rest: ⏮ restarts it, ⏭ skips it.
 function step(dir){let t=s.paused||Date.now()
  if(s.int&&!s.finish){let list=phases(s.int),ms=t-s.int[3],at=where(s.int,ms),i=at.i
@@ -435,7 +436,7 @@ function step(dir){let t=s.paused||Date.now()
   s.int[3]=t-(to<list.length?list[to][4]:list.total)*1000}
  else if(s.end>t)s.end=dir>0?0:t+s.r*1000
  else return
- commit()}
+ lastCue.moved=1;commit()}
 $('minus10').onclick=()=>jump(-10);$('plus10').onclick=()=>jump(10);$('back').onclick=()=>step(-1);$('fwd').onclick=()=>step(1)
 try{$('sound').checked=soundOn()}catch{}
 $('sound').onchange=e=>{try{localStorage.setItem('bnbSound',e.target.checked?'on':'off')}catch{};if(e.target.checked){unlockAudio();tone(660,130)}}
