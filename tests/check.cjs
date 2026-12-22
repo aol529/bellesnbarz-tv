@@ -36,6 +36,11 @@ assert(a(`journal.sessions.some(v=>v.id==='${sid}'&&!v.complete&&v.sets.length==
 a("$('tRestart').onclick()");assert(a("s.start&&!s.finish&&!s.stopped&&s.h.length===0&&s.sid!=='"+sid+"'"))
 a("$('action').onclick();$('tReset').onclick()");assert(a("!s.start&&!s.h.length"));assert(a("$('tStop').disabled&&$('tReset').disabled"))
 console.log('timer buttons passed')
+let b=app('#bar')
+b('s='+a('JSON.stringify(s)')+';refresh()')
+assert.equal(b("document.body.className"),'tv bar')
+assert.equal(b("$('time').textContent"),a("$('time').textContent"))
+console.log('bar passed')
 ;(async()=>{
 a(`
 let marks=[],files=[],ended=0

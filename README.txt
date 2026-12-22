@@ -13,6 +13,7 @@ If the phone shows a blank page or can't connect: serve.py says "Phone connected
 Phone remote: serve.py prints a QR code for the phone link; scan it with the phone camera and open it in Chrome. The links stay the same each time, so a phone bookmark and an OBS Browser Source keep working (the key is saved in your user settings folder, not in this folder). python3 serve.py --new-link makes new links if one was shown on stream or a phone was lost. Step-by-step setup through OBS and YouTube is in the app: Studio › Phone remote & OBS setup.
 
 OBS: Sources › + › Browser, URL = the Desktop link, width 1920, height 1080.
+Bar: a slim strip (exercise, next up, timer) for the top or bottom of the camera. Use the Bar link from serve.py as a Browser Source, width 1920, height 160. Without serve.py: Studio › Open bar, then Window Capture.
 
 Getting the phone into OBS (OBS has no phone camera built in): iPhone + Mac, Continuity Camera (macOS 13+, iOS 16+) as a Video Capture Device. Android + Windows 11, Phone Link's connected camera (Android 9+), shows as a webcam. Any phone + any computer, the DroidCam OBS app + its OBS plugin (dev47apps.com), Wi-Fi or cable. Android by cable, scrcpy --video-source=camera --no-control (Android 12+, USB debugging), added with Window Capture.
 

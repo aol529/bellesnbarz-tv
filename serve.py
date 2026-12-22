@@ -129,6 +129,7 @@ except OSError as e:
 ip=local_ip()
 phone_link='http://'+ip+':%d/'%PORT+key
 desktop_link='http://localhost:%d/'%PORT+key+'#display'
+bar_link='http://localhost:%d/'%PORT+key+'#bar'
 if os.name=='nt':os.system('')   # lets the Windows console draw the QR code
 try:
  import qr
@@ -136,7 +137,9 @@ try:
 except Exception:pass
 print('Phone:   '+phone_link,
  '\nDesktop: '+desktop_link,
- '\nOBS:     add a Browser Source with the Desktop link, width 1920, height 1080.',
+ '\nBar:     '+bar_link,
+ '\nOBS:     add a Browser Source with the Desktop link, width 1920, height 1080,'
+ '\n         or the Bar link (a slim strip), width 1920, height 160.',
  '\nThese links stay the same next time (python3 serve.py --new-link changes them).',
  '\nNever show this window or these links on stream. Keep it open while training; stop with Ctrl+C.',flush=True)
 threading.Thread(target=help_if_no_phone,args=(ip,),daemon=True).start()
