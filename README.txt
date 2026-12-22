@@ -10,6 +10,12 @@ For phone control on trusted private Wi-Fi, run python3 serve.py on the computer
 
 If the phone shows a blank page or can't connect: serve.py says "Phone connected" when it works. If no phone connects within 20 seconds it explains what to check for your system. Phone and computer must share the same Wi-Fi (not guest Wi-Fi or mobile data). Windows: allow Python on private networks when asked. macOS: allow incoming connections for Python. Linux with a firewall (ufw or firewalld): serve.py prints the command that opens the port to your home Wi-Fi only and offers to run it (it asks for your password); it closes the port again when you stop with Ctrl+C. To use another port: PORT=8800 python3 serve.py.
 
+Phone remote: serve.py prints a QR code for the phone link; scan it with the phone camera and open it in Chrome. The links stay the same each time, so a phone bookmark and an OBS Browser Source keep working (the key is saved in your user settings folder, not in this folder). python3 serve.py --new-link makes new links if one was shown on stream or a phone was lost. Step-by-step setup through OBS and YouTube is in the app: Studio › Phone remote & OBS setup.
+
+OBS: Sources › + › Browser, URL = the Desktop link, width 1920, height 1080.
+
+Phone as the OBS camera: tap Studio › Close camera in this app first, or close the app. A phone lets only one app use its camera at a time, so the phone-camera feed in OBS stays black while this app holds it. The app now also closes its camera by itself when it goes to the background, unless a clip is recording.
+
 Session data and edited templates stay in the controller browser where storage is available. File and Wi-Fi sessions use separate storage. Completed sessions save automatically. Leaving a workout with logged sets saves a partial session. Intervals run separately from lifting sets. Exit intervals to return to lifting.
 
 Broadcast studio

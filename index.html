@@ -51,6 +51,7 @@ section{border:1px solid #3e4548;background:linear-gradient(115deg,#22292c,#181c
 .trendRow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin:12px 0;font-size:14px}
 .trendRow meter{width:100%;min-width:0;height:18px;accent-color:var(--lime)}
 meter::-webkit-meter-optimum-value{background:var(--lime)}
+#remoteGuide{margin-top:14px}#remoteGuide li{margin:8px 0;line-height:1.45}#remoteGuide code{background:#1b2124;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
 #sessions details,#progressPanel details{background:#121719;padding:14px;overflow-wrap:anywhere}
 #sessions{max-height:52vh;overflow:auto;margin-bottom:14px}
 
@@ -90,7 +91,21 @@ meter::-webkit-meter-optimum-value{background:var(--lime)}
 <div class=row><label>Accent <select id=color><option value="#ceff57">Lime</option><option value="#ffad67">Amber</option><option value="#69dcff">Ice</option><option value="#ff94b6">Rose</option></select></label>
 <button id=loadToggle>Show last load</button></div>
 <p id=studioHelp>Preview updates live. Double-click the broadcast window for fullscreen.</p></details>
-<small id=tip>Broadcast opens in a second window. Double-click the display for fullscreen.</small></div>
+<small id=tip>Broadcast opens in a second window. Double-click the display for fullscreen.</small>
+<details id=remoteGuide><summary>Phone remote & OBS setup</summary>
+<p>Control the workout from your phone while a computer shows the broadcast graphics, on a TV or live on YouTube through OBS.</p>
+<p id=appNote hidden><b>In this app:</b> the app works on its own, offline. The phone remote runs in Chrome on the phone, using the steps below on a computer.</p>
+<p><b>You need:</b> a Windows, Mac or Linux computer with Python 3 (python.org; Linux has it), the phone and computer on the same Wi-Fi, and OBS Studio (obsproject.com) for streaming.</p>
+<ol>
+<li><b>Get the files.</b> On the computer, open github.com/aol529/bellesnbarz-tv, then Code › Download ZIP, and unzip it.</li>
+<li><b>Start the remote.</b> Open a terminal in that folder and run <code>python3 serve.py</code> (Windows: <code>py serve.py</code>). Keep the window open while you train.</li>
+<li><b>Connect the phone.</b> Scan the QR code in the terminal with the phone camera and open it in Chrome. Bookmark it or add it to the Home screen: the link stays the same each time. If the computer's Wi-Fi address changes, scan again. If the phone can't connect, the terminal explains what to check after 20 seconds, and offers to open the firewall on Linux.</li>
+<li><b>Graphics in OBS.</b> Sources › + › Browser. URL: the Desktop link from the terminal. Width 1920, height 1080. Or open the Desktop link in a browser window and add it with Window Capture.</li>
+<li><b>Camera in OBS.</b> Sources › + › Video Capture Device for a webcam. Drag it to a corner over the graphics, or below them for a full-screen camera. <b>Using the phone as the camera?</b> First tap Studio › Close camera (or close the app): a phone lets only one app use its camera, so OBS shows nothing while this app holds it.</li>
+<li><b>Go live.</b> OBS Settings › Stream › YouTube, then Connect account (or paste the stream key from YouTube Studio › Create › Go live). Video: 1920×1080 or 1280×720, 30 fps. Press Start Streaming, then run the workout from the phone.</li>
+</ol>
+<p><b>Keep it private:</b> anyone on your Wi-Fi with the link can change the workout. Never show the terminal or the links on stream. If one was shown, run <code>python3 serve.py --new-link</code>, then scan again and update the OBS Browser Source. Ask people before they appear on camera.</p>
+</details></div>
 <div id=viewProgress hidden><details id=progressPanel><summary>Progress & personal records</summary>
 <p><small>Last 28 days</small></p><p id=overview></p>
 <select aria-label="Exercise history" id=movement></select><p id=recordLine></p><div id=trend></div>
@@ -304,6 +319,7 @@ else if(lan){async function poll(){try{let r=await fetch(url,{cache:'no-store'})
 }else{
 $('color').onchange=e=>{s.color=e.target.value;commit(true)}
 $('loadToggle').onclick=()=>{s.show=!s.show;commit(true)}
+$('appNote').hidden=location.host!=='appassets.androidplatform.net'
 days.forEach((d,i)=>$('day').add(new Option(d,i)))
 $('openTV').onclick=()=>win=open(location.href.split('#')[0]+'#display','bnbStage')
 onmessage=e=>{if(e.source===win&&win&&e.data==='ready')win.postMessage(JSON.stringify(s),'*')}
@@ -439,6 +455,7 @@ $('stop').onclick=()=>{busy=true;controls();recorder.stop()}
 $('studioTab').onclick=()=>{$('mediaPanel').hidden=!$('mediaPanel').hidden}
 window.addEventListener('beforeunload',e=>{if(recorder){e.preventDefault();e.returnValue=''}})
 window.addEventListener('pagehide',()=>{release(camera);release(output)})
+window.addEventListener('visibilitychange',()=>{if(document.hidden&&camera&&!recorder){closeCam();notice('Camera closed while the app was in the background. Open it again when you need it.')}})
 controls()
 if(tv){
  let hideTimer

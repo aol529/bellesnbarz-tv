@@ -2,7 +2,30 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import ipaddress,json,os,platform,re,secrets,shutil,socket,subprocess,sys,threading,time
 PORT=int(os.environ.get("PORT","8765"))  # set PORT=... to use another port
-key='?key='+secrets.token_urlsafe(18)
+
+def config_dir():
+ if os.name=='nt':return Path(os.environ.get('APPDATA',Path.home()))/'bellesnbarz-tv'
+ if sys.platform=='darwin':return Path.home()/'Library'/'Application Support'/'bellesnbarz-tv'
+ return Path(os.environ.get('XDG_CONFIG_HOME',Path.home()/'.config'))/'bellesnbarz-tv'
+
+def remembered_key(new=False):
+ # The same link every time, so the phone bookmark and the OBS Browser Source keep working.
+ # python3 serve.py --new-link makes a new one (lost phone, or the link was shown on stream).
+ f=config_dir()/'remote-key'
+ if not new:
+  try:
+   k=f.read_text().strip()
+   if re.fullmatch(r'[A-Za-z0-9_-]{20,}',k):return k
+  except OSError:pass
+ k=secrets.token_urlsafe(18)
+ try:
+  f.parent.mkdir(parents=True,exist_ok=True)
+  f.write_text(k)
+  os.chmod(f,0o600)
+ except OSError:print('(Could not save the link, so it will change next time.)')
+ return k
+
+key='?key='+remembered_key('--new-link' in sys.argv)
 state=None
 phone=threading.Event()
 opened=[]   # firewall rules this run added, removed again on Ctrl+C
@@ -104,8 +127,18 @@ except OSError as e:
  sys.exit('\nPort %d is already in use. serve.py is probably still running in another window:'
   ' use that one, or stop it there with Ctrl+C and start again.\nTo run a second copy anyway: PORT=%d python3 serve.py'%(PORT,PORT+1))
 ip=local_ip()
-print('Phone: http://'+ip+':%d/'%PORT+key,'\nDesktop: http://localhost:%d/'%PORT+key+'#display',
- '\nKeep this window open while training. Stop with Ctrl+C.',flush=True)
+phone_link='http://'+ip+':%d/'%PORT+key
+desktop_link='http://localhost:%d/'%PORT+key+'#display'
+if os.name=='nt':os.system('')   # lets the Windows console draw the QR code
+try:
+ import qr
+ print('\nScan with the phone camera, or open the Phone link in Chrome:\n'+qr.terminal(phone_link))
+except Exception:pass
+print('Phone:   '+phone_link,
+ '\nDesktop: '+desktop_link,
+ '\nOBS:     add a Browser Source with the Desktop link, width 1920, height 1080.',
+ '\nThese links stay the same next time (python3 serve.py --new-link changes them).',
+ '\nNever show this window or these links on stream. Keep it open while training; stop with Ctrl+C.',flush=True)
 threading.Thread(target=help_if_no_phone,args=(ip,),daemon=True).start()
 try:server.serve_forever()
 except KeyboardInterrupt:pass
