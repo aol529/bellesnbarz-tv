@@ -1,5 +1,7 @@
 Belle’s n’ Barz TV
 
+Online: https://aol529.github.io/bellesnbarz-tv/ (or open index.html from this folder).
+
 Open index.html in a desktop browser. Select a day and review Plan → Edit workout before starting. The six templates are examples based on your split. Adjust reps and sets, especially for unilateral exercises. Log total load in kg. Each block alternates through its exercises before the next block starts. Rest starts after every logged set except the last. Use zero for immediate transitions.
 
 Click Broadcast, allow the popup and move it to a second screen. Double-click for fullscreen. Capture that window in OBS at 1920 x 1080. For built-in recording use the instructions below. Nothing is uploaded to YouTube. Keep the controller open. Reloading the controller may require reopening Broadcast.
