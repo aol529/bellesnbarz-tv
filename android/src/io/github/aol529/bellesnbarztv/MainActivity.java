@@ -76,7 +76,50 @@ public class MainActivity extends Activity {
    if(results.length==1&&results[0]==0)r.grant(r.getResources());else r.deny();
   }
  }
+ private android.speech.tts.TextToSpeech speech;
+ private boolean speechReady, foreground;
+ private Runnable waiting;
+ private void voiceError(){
+  waiting=null;
+  web.evaluateJavascript("document.getElementById('coachStatus').textContent='No offline English voice ready. Check Android text-to-speech settings.'",null);
+ }
+ private void speakLocal(String words,float speed,float volume){
+  if(!foreground)return;
+  Runnable play=()->{
+   android.os.Bundle config=new android.os.Bundle();
+   config.putFloat(android.speech.tts.TextToSpeech.Engine.KEY_PARAM_VOLUME,volume);
+   speech.setSpeechRate(speed);
+   if(speech.speak(words,android.speech.tts.TextToSpeech.QUEUE_FLUSH,config,"coach")<0)voiceError();
+  };
+  if(speechReady){play.run();return;}
+  waiting=play;
+  if(speech!=null)return;
+  speech=new android.speech.tts.TextToSpeech(this,status->runOnUiThread(()->{
+   if(speech==null)return;
+   if(status==android.speech.tts.TextToSpeech.SUCCESS&&speech.getVoices()!=null){
+    for(android.speech.tts.Voice voice:speech.getVoices()){
+     if("en".equals(voice.getLocale().getLanguage())&&!voice.isNetworkConnectionRequired()
+       &&!voice.getFeatures().contains(android.speech.tts.TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)
+       &&speech.setVoice(voice)==android.speech.tts.TextToSpeech.SUCCESS){
+      speechReady=true;
+      if(foreground&&waiting!=null)waiting.run();
+      waiting=null;return;
+     }
+    }
+   }
+   speech.shutdown();speech=null;voiceError();
+  }));
+ }
+ protected void onResume(){super.onResume();foreground=true;}
+ protected void onPause(){foreground=false;waiting=null;if(speech!=null)speech.stop();super.onPause();}
+
  public class Files {
+  @JavascriptInterface public void coachSpeak(String text,double rate,double volume){
+   if(text!=null&&text.length()<=200)runOnUiThread(()->speakLocal(text,(float)rate,(float)volume));
+  }
+  @JavascriptInterface public void coachStop(){
+   runOnUiThread(()->{waiting=null;if(speech!=null)speech.stop();});
+  }
   /** Screen stays on while a workout runs (the page asks; Wake Lock isn't in WebView). */
   @JavascriptInterface public void awake(boolean on){
    runOnUiThread(()->{if(on)getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);});
@@ -109,5 +152,5 @@ public class MainActivity extends Activity {
   }
  }
  public void onBackPressed(){web.evaluateJavascript("backToTrain()",value->{if(!"true".equals(value))moveTaskToBack(true);});}
- protected void onDestroy(){new Files().finish();web.destroy();super.onDestroy();}
+ protected void onDestroy(){if(speech!=null){speech.shutdown();speech=null;}new Files().finish();web.destroy();super.onDestroy();}
 }

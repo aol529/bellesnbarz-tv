@@ -58,7 +58,11 @@ pre{background:#1f262a;padding:12px 14px;border-radius:12px;overflow:auto;font-s
 <div class="tip">Made a mistake? <b>Undo</b> takes back the last logged set. <b>Pause</b> freezes every clock (handy for a phone call).</div>
 
 <h2 id="plan"><span class="n">3.</span> Make the plan yours</h2>
-<p>Open <b>Plan › Edit workout</b>. Each line is one exercise: <code>block, exercise, sets, reps</code>.</p>
+<p>Select the day, then open <b>Plan › Edit workout</b>. Tap <b>Add an exercise</b>, pick a category and destination block, then tap an exercise. Type a new name to create a custom movement. Choose <b>My plans</b> to reuse saved names.</p>
+<p>Edit sets and reps directly. Use the arrows to reorder blocks or exercises. <b>Move to…</b> transfers an exercise to another block. The × removes that entry. Block labels stay with their exercises when reordered.</p>
+<p>Two exercises make a superset, three a tri-set, and four or more a circuit. <b>Rest only after each round</b> skips rest between exercises in the same round. Once an exercise reaches its set count it drops out of later rounds. Straight sets keep their usual rest.</p>
+<p>Drafts are saved locally per day. <b>Discard draft</b> restores the saved plan. <b>Save &amp; restart</b> applies the draft and returns to Train. If a workout is underway, confirm to archive logged sets as a partial session. Changing days also leaves the current session.</p>
+<p>For bulk entry open <b>Text editor</b>, then <b>Apply to builder</b>. Each line is one exercise: <code>block, exercise, sets, reps</code>.</p>
 <pre>A,Back squat,5,5
 B,Bench press,4,8
 B,Chin-up,4,8
@@ -91,6 +95,9 @@ C,Hanging knee raise,3,12</pre>
 <li>Turn them off with <b>Sounds on this device</b>. They play only on the device you control from, never on the TV or stream, so viewers don’t hear them twice.</li>
 <li>The screen stays on during a workout. Phones still need to stay unlocked with the page open; plug in for long sessions.</li>
 </ul>
+<h3>Voice coaching</h3>
+<p>On Train, keep <b>Sounds on this device</b> on, expand <b>Voice coaching</b>, check <b>Enable voice</b> and tap <b>Test voice</b>. Choose exercise names, sets and reps, timer phases and halfway calls, or the last three seconds independently. Adjust speed and voice volume. <b>Repeat cue</b> reads the current set or timer.</p>
+<p>Speech starts off. It uses a local English voice on the controller. If none is available, check the device’s installed speech voices and try again. Keep the controller visible. Countdown calls apply to phases of at least six seconds and halfway to phases of at least twenty seconds. Muting Sounds silences voice and tones. Speech is not mixed into clips or transmitted to the display, but an open microphone may pick up the speaker.</p>
 <div class="tip">No sound on the first rest? Browsers only allow sound after a tap: tap anything once (Start workout counts).</div>
 
 <h2 id="records"><span class="n">5.</span> Progress, targets, history and backups</h2>
@@ -104,7 +111,8 @@ C,Hanging knee raise,3,12</pre>
 <h2 id="tv"><span class="n">6.</span> Show the workout on a TV or second screen</h2>
 <ol class="steps">
 <li>Open the app on a computer connected to the TV.</li>
-<li>Click <b>Broadcast ↗</b> (allow the pop-up if the browser asks). A 16:9 workout screen opens in its own window.</li>
+<li>Click <b>Broadcast ↗</b> (allow the pop-up if the browser asks). Your selected workout screen opens in its own window.</li>
+<li>Choose <b>Studio › Screen shape</b> before recording. Landscape is the default. Shorts stacks the graphics vertically and Square fits a square frame. The preview shows the centre crop. Check your hands and feet are visible. The selection follows the controller to Broadcast and the Desktop link. The separate Bar and phone camera links keep their original shapes.</li>
 <li>Drag that window to the TV and <b>double-click</b> it for full screen.</li>
 <li>Run the workout from the main window. The TV follows every set, rest and interval.</li>
 </ol>
@@ -145,7 +153,7 @@ C,Hanging knee raise,3,12</pre>
 <li><b>Add the phone camera</b>: Sources › <b>+</b> › <b>Browser</b>, name it “Phone camera”. URL <code>https://aol529.github.io/bellesnbarz-tv/cam.html</code>, width <b>1920</b>, height <b>1080</b>. Click OK, then pair your phone with the QR code in the OBS preview (section 8).</li>
 <li><b>Add the workout graphics</b> on top of the camera (start <code>serve.py</code> first, section 7):
  <ul><li><b>Bar</b> (recommended over a camera): Sources › + › Browser, URL = the <b>Bar</b> link from the terminal, width 1920, height <b>160</b>. Drag it to the bottom or top edge.</li>
- <li><b>Full screen</b> graphics: Browser, URL = the <b>Desktop</b> link, 1920×1080.</li>
+ <li><b>Full screen</b> graphics: Browser, URL = the <b>Desktop</b> link. Match the source and canvas to Studio’s sizing helper. Use 1920×1080 for Landscape, 1080×1920 for Shorts or 1080×1080 for Square. Resize both in OBS when changing shape.</li>
  <li>Without serve.py: open <b>Broadcast</b> or <b>Open bar</b> in your browser and add it with <b>Window Capture</b>.</li></ul></li>
 <li><b>Order</b>: in the Sources list the graphics must be <b>above</b> the phone camera. Click the padlock to lock them in place.</li>
 <li><b>Sound</b>: Settings › Audio, pick your microphone. The phone camera page sends video only, so use the computer’s mic or a USB or wireless mic.</li>
@@ -168,7 +176,7 @@ C,Hanging knee raise,3,12</pre>
 <li>Tick <b>Microphone</b> if you want sound, then <b>Record clip</b>. <b>Pause clip</b> pauses only the recording; the workout keeps running.</li>
 <li><b>Stop clip</b>, then <b>Save clip</b> straight away. Clips are lost when the page closes.</li>
 </ol>
-<p class="small">Clips are 1280×720 with the workout graphics burned in, WebM or MP4 depending on the browser. Record short clips and check the first one for framing and sound.</p>
+<p class="small">Clips are 1280×720 (Landscape), 720×1280 (Shorts) or 1080×1080 (Square) with the workout graphics burned in, WebM or MP4 depending on the browser. Record short clips and check the first one for framing and sound.</p>
 
 <h2 id="privacy"><span class="n">11.</span> Privacy and safety</h2>
 <ul>

@@ -1,4 +1,17 @@
+Belle’s n’ Barz TV 1.0 Preview
+The APK updates 0.8 and 0.9 Preview. It installs separately from 0.7. Export history before changing builds. Backup files contain history and targets only. Plans and drafts stay on the device.
+
+Plan → Add an exercise. Search by name or category, choose a destination block and tap a result. Type a new name for a custom exercise. Edit sets and reps, reorder with arrows and move exercises between blocks. One, two, three or more exercises form straight sets, supersets, tri-sets or circuits. Rest only after each round is optional per day. Drafts survive reload on the same device. Save & restart commits them. The text editor still accepts the original four-column format. See guide.html for details.
+
+Earlier notes follow.
+
+Version 0.9 • Voice coaching
+Train → Voice coaching → Enable voice → Test voice. Requires Sounds on this device and an installed local English voice. Choose set, timer and countdown announcements separately. Voice settings are local, outside backups. Keep the controller in the foreground. Speech is not routed to the stream or recordings. A nearby microphone may pick it up.
+
+
 Belle’s n’ Barz TV
+
+Version 0.8 • Studio → Screen shape changes the controller preview, local clips and Broadcast / Desktop graphics. Set OBS source and canvas to the displayed dimensions. Bar remains 1920 × 160. Close or stop recording before changing formats. The hosted version changes only after deployment.
 
 Online: https://aol529.github.io/bellesnbarz-tv/ (or open index.html from this folder).
 
@@ -39,7 +52,7 @@ Camera and local recording
 2. Select a camera direction before opening the camera. Grant access if prompted. Choose picture in picture, split screen or camera with a lower third. The preview uses a centre crop. Confirm framing before lifting. Close the camera to switch direction.
 3. Choose Microphone before recording if you want sound. Record clip also works without a camera for graphics only. Clip controls are separate from workout controls. Pausing the recording leaves the workout timer running. Closing the studio panel does not stop the camera or recording.
 4. Stop clip, then click Save clip. Save every clip before reloading or closing. Stop releases the microphone. Close camera separately. Clips stay in memory until the page closes. Record short segments and keep the recording window visible and awake. Test a short clip for playback, framing and sound first.
-5. The recording contains a 1280 × 720 canvas at up to 25 fps with workout graphics and optional video. Controls are excluded. File format depends on the browser (WebM or MP4). For OBS window capture, collapse Studio and move the pointer away for three seconds. Keep bystanders out of frame unless they agree to recording.
+5. The recording contains a 1280 × 720 landscape, 720 × 1280 vertical or 1080 × 1080 square canvas at up to 25 fps with workout graphics and optional video. Controls are excluded. File format depends on the browser (WebM or MP4). For OBS window capture, collapse Studio and move the pointer away for three seconds. Keep bystanders out of frame unless they agree to recording.
 
 Progress and records
 Open Progress. Select an exercise and set your own target for a single set. Meeting or exceeding both numbers in one set counts as success. Zero kg makes this a reps-only goal. Targets never increase the load automatically. The controller shows the corresponding set from the last completed workout with that exercise, when available.

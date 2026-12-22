@@ -8,7 +8,12 @@ jar="${ANDROID_JAR:-$(ls -d "$sdk"/platforms/android-3[5-9]*/android.jar | sort 
 rm -rf out/classes out/dex out/assets; mkdir -p out/classes out/dex out/assets
 cp ../index.html out/assets/index.html
 "$bt/aapt2" compile --dir res -o out/res.zip
-"$bt/aapt2" link -I "$jar" --manifest AndroidManifest.xml -A out/assets -o out/base.apk out/res.zip
+manifest=AndroidManifest.xml
+if [ "${PREVIEW:-0}" = 1 ]; then
+ manifest=out/AndroidManifest.xml
+ sed -e 's/package="io.github.aol529.bellesnbarztv"/package="io.github.aol529.bellesnbarztv.preview"/' -e 's/name=".MainActivity"/name="io.github.aol529.bellesnbarztv.MainActivity"/' -e 's/Barz TV"/Barz TV 1.0 Preview"/' AndroidManifest.xml > "$manifest"
+fi
+"$bt/aapt2" link -I "$jar" --manifest "$manifest" -A out/assets -o out/base.apk out/res.zip
 javac -source 8 -target 8 -classpath "$jar" -d out/classes $(find src -name '*.java')
 "$bt/d8" --lib "$jar" --min-api 26 --output out/dex $(find out/classes -name '*.class')
 python3 -I -c "import shutil,zipfile; shutil.copy('out/base.apk','out/app.apk'); zipfile.ZipFile('out/app.apk','a').write('out/dex/classes.dex','classes.dex')"

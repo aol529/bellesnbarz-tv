@@ -65,7 +65,7 @@ section{border:1px solid #3e4548;background:linear-gradient(115deg,#22292c,#181c
 #deck.floating{position:fixed;z-index:2;right:10px;bottom:10px;max-width:min(580px,95vw);max-height:85dvh;overflow:auto}
 #mic{display:inline;width:auto;accent-color:var(--lime)}
 #deck label{min-width:125px}
-#duration,#record{color:#ff9186}button:disabled{opacity:.48;cursor:default}.hbtns{display:flex;gap:8px;align-items:center}a.btn{display:inline-block;text-decoration:none;color:inherit;background:#262b31;border:1px solid #ffffff2e;border-radius:10px;padding:8px 12px}
+#duration,#record{color:#ff9186}button:disabled{opacity:.48;cursor:default}.hbtns{display:flex;gap:8px;align-items:center}#studioPanel p small{text-transform:none;letter-spacing:0;font-size:13px;color:#bcc7ce}a.btn{display:inline-block;text-decoration:none;color:inherit;background:#262b31;border:1px solid #ffffff2e;border-radius:10px;padding:8px 12px}
 #clips a{display:block;padding:10px;color:var(--lime)}
 #deck:not(.floating) #studioTab{display:none}
 #mediaStatus{font-size:14px;color:#c1cbd0}
@@ -100,17 +100,79 @@ meter::-webkit-meter-optimum-value{background:var(--lime)}
  .trendRow{font-size:12px;gap:6px}
  #tabProgress{letter-spacing:-.03em}
 }
+#dimensions{margin-top:14px;display:grid;gap:9px;background:#111518;padding:14px;border-radius:12px}
+#dimensions select{margin-top:6px;width:100%}
+#obsSize{font:600 15px system-ui;color:var(--lime)}
+#clipSize{font-size:13px;color:#bcc7ce}
+#mix:not([hidden]){display:block;scroll-margin-bottom:96px}
+#mix[hidden],#stage[hidden]{display:none!important}
+#coachBox{padding:13px;background:#111518}#coachBox label{display:flex;align-items:center;gap:6px;margin:13px 0;font-size:12px;letter-spacing:.03em}
+#coachBox input[type=range]{min-width:50px;flex:1;padding:0;accent-color:var(--lime)}
+#coachStatus{font-size:14px;color:var(--lime);overflow-wrap:anywhere}
+#editor>summary{margin-bottom:10px;color:#fff;font-weight:700;font-size:16px}
+#editor #summaryPlan{color:var(--lime)}
+.blockCard{border-left:3px solid var(--lime)}
+.blockCard .transfer{margin-top:8px;font-size:13px;padding:7px 8px;width:100%}
+#editor #draftStatus{font-size:13px;margin:8px 0}
+#editor #discard{flex-basis:auto;white-space:nowrap}
+#editor nav{margin:10px 0}
+#editor #save{flex:1 1 130px}
+#editor .numbers button{padding:5px}
+@media(max-width:520px){header{gap:6px}header b{font-size:16px}header a,header button{padding:8px!important;font-size:12px!important}#editor>summary{font-size:14px}}
+#editTools,.blockCard{background:#121619;border:1px solid #343c40;padding:14px;border-radius:15px;margin:14px 0}
+#editTools summary{color:var(--lime)}#editTools[open] summary{margin-bottom:16px}#editTools .row{display:grid;grid-template-columns:1fr 1fr;margin:10px 0}
+#editTools select{width:100%;min-width:0;padding:10px 4px}
+#matches{display:grid;gap:4px;max-height:190px;overflow:auto;overscroll-behavior:contain}
+#matches button{text-align:left;background:transparent;border:none;border-top:1px solid #32393c;border-radius:0;overflow-wrap:anywhere}
+#matches button:hover{background:#252c30}
+#matches button::before{content:"+ ";color:var(--lime)}
+#draftStatus{color:var(--lime);font-size:14px;overflow-wrap:anywhere}
+.blockCard h3{margin:0;font-size:16px;color:var(--lime)}
+.moveEditor{margin-top:12px;padding-top:10px;border-top:1px solid #333d42}
+.moveEditor input{font-weight:500;font-size:16px;padding:10px;min-width:0}
+.numbers{display:flex;align-items:end;gap:6px;margin-top:8px}
+.numbers label{min-width:0;flex:1}
+.blockCard button{padding:8px;min-height:40px;min-width:36px}
+.blockCard button:disabled{opacity:.32}
+#editor #save{min-width:140px}
+#editor .snd{line-height:1.5}
+#editor .snd input{flex:none}
+@media(max-width:480px){#editor{padding:11px}#editTools,.blockCard{padding:10px}#editor .numbers input{padding:9px 3px}#editor .numbers label{font-size:10px}#editor button{font-size:14px}}
 </style><main><header><b><svg viewBox="0 0 84 48" aria-hidden="true"><path fill="currentColor" d="M0 21h84v6H0zM6 10h6v28H6zM72 10h6v28h-6zM15 4h8v40h-8zM61 4h8v40h-8z"/><path stroke="#101315" stroke-width="3" fill="currentColor" d="M32 2h32L51 46H19z"/><path fill="#101315" fill-rule="evenodd" d="M36 9h12q13 0 5 14 5 4-1 12-3 4-9 4H27zm5 6-2 6h6q6-6 1-6zm-4 11-2 7h7q7-7 2-7z"/></svg> Belle’s n’ Barz TV</b><span class=hbtns><a class=btn id=guideLink href="https://aol529.github.io/bellesnbarz-tv/guide.html" target=_blank rel=noopener>Guide</a><button id=openTV>Broadcast ↗</button></span></header>
 <nav id=tabs aria-label="Workspace"><button id=tabTrain>Train</button><button id=tabPlan>Plan</button><button id=tabStudio>Studio</button><button id=tabProgress>Progress</button><button id=tabHistory>History</button></nav><div role=status id=fileStatus></div><div class=row><select id=day></select><small>Session <span id=elapsed>00:00</span></small></div>
 <div id=warning role=alert></div><div id=viewTrain hidden><section><div class=row><small id=phase></small><strong id=clock></strong></div><h1 id=move></h1>
 <div id=previous></div><div id=fields class=row><label>Reps<input id=reps type=number min=1 max=999 required></label><label>Load · kg<input id=kg type=number min=0 max=100000 step=any placeholder="—"></label><label>Rest · s<input id=rest type=number min=0 max=3600 required></label></div>
-<nav><button class=primary id=action></button><button id=undo>Undo</button></nav><nav aria-label="Clock" class=player><button id=minus10 aria-label="10 seconds less">−10 s</button><button id=back aria-label="Back">⏮︎</button><button id=pauseBtn>Pause</button><button id=fwd aria-label="Next">⏭︎</button><button id=plus10 aria-label="10 seconds more">+10 s</button></nav><label class=snd><input type=checkbox id=sound> Sounds on this device</label><nav aria-label="Timer"><button id=tStop>Stop</button><button id=tRestart>Restart</button><button id=tReset>Reset workout</button></nav><p id=next></p><progress id=bar></progress></section>
+<nav><button class=primary id=action></button><button id=undo>Undo</button></nav><nav aria-label="Clock" class=player><button id=minus10 aria-label="10 seconds less">−10 s</button><button id=back aria-label="Back">⏮︎</button><button id=pauseBtn>Pause</button><button id=fwd aria-label="Next">⏭︎</button><button id=plus10 aria-label="10 seconds more">+10 s</button></nav><label class=snd><input type=checkbox id=sound> Sounds on this device</label><details id=coachBox><summary>Voice coaching</summary>
+<label class=snd><input id=voice_enabled type=checkbox> Enable voice</label>
+<label class=snd><input id=voice_exercise type=checkbox> Exercise, set & reps</label>
+<label class=snd><input id=voice_timer type=checkbox> Timer phases & halfway</label>
+<label class=snd><input id=voice_count type=checkbox> 3, 2, 1 countdown</label>
+<label>Speed <span id=voiceRate></span><input type=range min=0.8 max=1.5 step=0.1 id=voice_rate></label>
+<label>Voice volume <span id=voiceVolume></span><input type=range min=0 max=1 step=0.05 id=voice_volume></label>
+<nav><button id=voiceTest>Test voice</button><button id=voiceRepeat>Repeat cue</button></nav>
+<p id=coachStatus></p></details>
+<nav aria-label="Timer"><button id=tStop>Stop</button><button id=tRestart>Restart</button><button id=tReset>Reset workout</button></nav><p id=next></p><progress id=bar></progress></section>
 <details><summary>Intervals</summary><p>Timed work and recovery with its own clock; your sets wait. Same setup as the BnB app's timer.</p><label>Preset <select id=preset><option value="">Custom</option></select></label><div class="ints"><label>Get ready · s<input id=prep type=number min=0 max=600 value=10></label><label>Work · s<input id=work type=number min=1 max=3600 value=20></label><label>Recover · s<input id=off type=number min=0 max=3600 value=10></label><label>Rounds<input id=rounds type=number min=1 max=100 value=8></label><label>Sets<input id=isets type=number min=1 max=20 value=1></label><label>Set rest · s<input id=setrest type=number min=0 max=3600 value=0></label><label>Cool down · s<input id=cool type=number min=0 max=3600 value=0></label></div><nav><button id=hi>Start intervals</button></nav></details>
 <div class=row><h2>Workout order</h2><small id=count></small></div><div id=list></div>
 <details><summary>Set log</summary><div id=log></div></details></div>
-<div id=viewPlan hidden><details id=editor><summary>Edit workout</summary><p>One exercise per line. Enter block, exercise, sets and reps separated by commas. Exercises in a block alternate each round.</p><textarea id=plan rows=7></textarea><button id=save>Save & restart</button> <button id=reset>Restart session</button></details>
+<div id=viewPlan hidden><details id=editor><summary>Edit workout</summary>
+<div class=row><small id=summaryPlan></small></div>
+<details id=editTools><summary>+ Add an exercise</summary>
+<label for=findMove>Exercise library</label>
+<input id=findMove type=search placeholder="Search or create" maxlength=40>
+<div class=row><select id=muscle aria-label="Exercise category"></select><select id=dest aria-label="Add to block"></select></div>
+<div id=matches></div>
+</details>
+<label class=snd><input type=checkbox id=roundRest> Rest only after each round</label>
+<p id=draftStatus role=status></p>
+<nav><button class=primary id=save>Save & restart</button><button id=discard>Discard draft</button></nav>
+<div id=blocks></div>
+<details><summary>Text editor</summary><p>One line per exercise. Use block, exercise, sets, reps.</p><textarea id=plan rows=7></textarea><button id=applyText>Apply to builder</button></details>
+<button id=reset>Restart session</button></details></div>
+
 </div>
-<div id=viewStudio hidden><details id=studioPanel><summary>Broadcast studio</summary><div id=preview></div>
+<div id=viewStudio hidden><details id=studioPanel><summary>Broadcast studio</summary><div id=dimensions><label>Screen shape <select id=shape><option value=landscape>Landscape · 16:9</option><option value=vertical>Shorts · 9:16</option><option value=square>Square · 1:1</option></select></label>
+<strong id=obsSize></strong><span id=clipSize></span></div><div id=preview></div>
 <div class=row><label>Accent <select id=color><option value="#ceff57">Lime</option><option value="#ffad67">Amber</option><option value="#69dcff">Ice</option><option value="#ff94b6">Rose</option></select></label>
 <button id=loadToggle>Show last load</button></div>
 <p id=studioHelp>Preview updates live. Double-click the broadcast window for fullscreen.</p>
@@ -125,7 +187,7 @@ meter::-webkit-meter-optimum-value{background:var(--lime)}
 <li><b>Get the files.</b> On the computer, open github.com/aol529/bellesnbarz-tv, then Code › Download ZIP, and unzip it.</li>
 <li><b>Start the remote.</b> Open a terminal in that folder and run <code>python3 serve.py</code> (Windows: <code>py serve.py</code>). Keep the window open while you train.</li>
 <li><b>Connect the phone.</b> Scan the QR code in the terminal with the phone camera and open it in the browser (Chrome on Android, Safari on iPhone). Bookmark it or add it to the Home screen: the link stays the same each time. If the computer's Wi-Fi address changes, scan again. If the phone can't connect, the terminal explains what to check after 20 seconds, and offers to open the firewall on Linux.</li>
-<li><b>Graphics in OBS.</b> Sources › + › Browser. URL: the Desktop link from the terminal. Width 1920, height 1080. For a slim strip instead, use the Bar link with width 1920, height 160, and drag it to the top or bottom of the camera. Or open the Desktop link in a browser window and add it with Window Capture.</li>
+<li><b>Graphics in OBS.</b> Sources › + › Browser. URL: the Desktop link from the terminal. Match the dimensions shown under Studio → Screen shape. For a slim strip instead, use the Bar link with width 1920, height 160, and drag it to the top or bottom of the camera. Or open the Desktop link in a browser window and add it with Window Capture.</li>
 <li><b>Phone camera in OBS.</b> Sources › + › Browser. URL: https://aol529.github.io/bellesnbarz-tv/cam.html, width 1920, height 1080, and put it under the graphics or the bar. The first time it shows a QR code: scan it with the phone, open the link in Chrome or Safari and tap Share camera. After that the page shows only the camera; the phone reconnects when you reopen its page. Right-click the source › Interact for “New QR code” or “Show the whole picture”.</li>
 <li><b>Camera in OBS.</b> Sources › + › Video Capture Device for a webcam. Drag it to a corner over the graphics, or below them for a full-screen camera. <b>Using the phone as the camera?</b> First tap Studio › Close camera (or close the app): a phone lets only one app use its camera, so OBS shows nothing while this app holds it.</li>
 <li><b>Go live.</b> OBS Settings › Stream › YouTube, then Connect account (or paste the stream key from YouTube Studio › Create › Go live). Video: 1920×1080 or 1280×720, 30 fps. Press Start Streaming, then run the workout from the phone.</li>
@@ -157,7 +219,7 @@ meter::-webkit-meter-optimum-value{background:var(--lime)}
 <nav><select aria-label="Camera direction" id=facing><option value=user>Front camera</option><option value=environment>Rear camera</option></select>
 <button id=cam>Open camera</button><select id=layout aria-label="Camera layout"><option value=inset>Picture in picture</option><option value=side>Split screen</option><option value=wide>Camera + lower third</option></select></nav>
 <nav><label><input type=checkbox id=mic> Microphone</label><button id=record>Record clip</button><button id=hold>Pause clip</button><button id=stop>Stop clip</button></nav>
-<p role=status id=mediaStatus>Local recording · 720p · Sound off by default</p><div id=clips></div></div></div>
+<p role=status id=mediaStatus>Local recording · Sound off by default</p><div id=clips></div></div></div>
 <script>
 const $=id=>document.getElementById(id), tv=/^#(display|bar)$/.test(location.hash),bar=location.hash==='#bar', lan=location.protocol.startsWith('http')&&location.search.includes('key='),url='/state'+location.search
 const days=['Mon · Quads','Tue · Chest & Back','Wed · Shoulders & Abs','Thu · Glutes & Hamstrings','Fri · Chest & Biceps','Sat · Back & Triceps']
@@ -166,7 +228,7 @@ const fresh=d=>({d,plans:templates,h:[],start:0,end:0,paused:0,r:60})
 let s=JSON.parse(localStorage.getItem('bnbPilot')||'null')||fresh(Math.max(0,new Date().getDay()-1)),q=[],win,barWin,last='',pending=Promise.resolve()
 if(!tv)$('preview').append($('stage'))
 function queue(){q=[];let groups=new Map
-for(let line of s.plans[s.d].trim().split('\n')){let [b,n,k,r]=line.split(',').map(x=>x.trim());if(!groups.has(b))groups.set(b,[]);groups.get(b).push({b,n,k:+k,r:+r})}
+for(let line of s.plans[s.d].trim().split('\n')){let [b,n,k,r]=line.split(',').map(x=>x.trim());if(!groups.has(b))groups.set(b,[]);groups.get(b).push({b,n,k:+k,r:+r,slot:groups.get(b).length})}
 for(let g of groups.values())for(let j=1;j<=Math.max(...g.map(x=>x.k));j++)for(let x of g)if(j<=x.k)q.push({...x,j})}
 // Interval plan [work, recover, rounds, start ms, get ready, sets, set rest, cool down], as in the BnB app's timer:
 // no recover straight before the finish or before the longer rest between sets.
@@ -175,6 +237,166 @@ function phases(v){let [w,r,c,,p=0,n=1,sr=0,cd=0]=v,out=[];if(p)out.push(['Get r
  if(cd)out.push(['Cool down',cd,c,n]);let at=0;for(let ph of out){ph.push(at);at+=ph[1]}out.total=at;return out}
 function where(v,ms){let list=phases(v);for(let [i,ph] of list.entries())if(ms<(ph[4]+ph[1])*1000)return {list,i,ph,left:Math.ceil(((ph[4]+ph[1])*1000-ms)/1000)};return {list,i:list.length,done:true}}
 const fmt=t=>[Math.floor(t/60),t%60].map(x=>String(x).padStart(2,'0')).join(':')
+const formats={
+ landscape:[1280,720,'1920 × 1080'],
+ vertical:[720,1280,'1080 × 1920'],
+ square:[1080,1080,'1080 × 1080']
+}
+let applied='',mediaReady=false
+function syncShape(){
+ if(!mediaReady||bar||!s||recorder||busy)return
+ let name=Object.prototype.hasOwnProperty.call(formats,s.shape)?s.shape:'landscape'
+ if(applied===name)return
+ applied=name
+ const [w,h,obs]=formats[name]
+ $('shape').value=name
+ $('obsSize').textContent='OBS canvas and Desktop source · '+obs
+ $('clipSize').textContent='Clip · '+w+' × '+h+'   /   Bar · 1920 × 160'
+ screenMix.width=w;screenMix.height=h
+ screenMix.style.aspectRatio=w+'/'+h
+ screenMix.style.width=tv?'min(100vw,'+(100*w/h)+'dvh)':name==='vertical'?'min(100%, 36dvh)':'100%'
+ screenMix.style.margin='0 auto'
+ controls()
+}
+function compact(c,layout){
+ const w=screenMix.width,h=screenMix.height,v=h>w
+ const k=w/720
+ ctx.save()
+ ctx.scale(k,k)
+ const H=h/k
+ box(0,0,720,H,'#101417')
+ if(!s||!$('exercise')){label('Waiting for workout',36,120,45,620);ctx.restore();return}
+ const read=id=>$(id).textContent
+ const wide=layout==='wide',side=layout==='side',inset=layout==='inset'
+ if(wide){picture(0,0,720,H);box(0,0,720,86,'#101417ed');box(0,H-(v?533:332),720,v?533:332,'#101417eb')}
+ if(side)picture(0,85,720,v?630:282)
+ if(inset){
+  box(34,103,652,v?536:238,c)
+  picture(37,106,646,v?530:232)
+ }
+ box(36,35,8,30,c)
+ label('BELLE’S N’ BARZ TV',56,62,32,287)
+ label(read('title'),365,60,21,302,'#d4dbdf','sans-serif')
+ let plain=layout==='stats', y=plain?(v?236:159):(v?799:425)
+ label(read('mode').toUpperCase(),36,y,24,624,c,'sans-serif')
+ let title=read('exercise').toUpperCase()
+ let cut=title.split('').map((a,i)=>a===' '?i:0).filter(Boolean).sort((a,b)=>Math.abs(a-title.length/2)-Math.abs(b-title.length/2))[0]
+ let lines=title.length>17&&cut&&(plain||v)?[title.slice(0,cut),title.slice(cut+1)]:[title]
+ let size=plain?(v?82:61):v?50:47
+ lines.forEach((line,i)=>label(line,36,y+size*(i+1)+10,size,620))
+ let base=y+lines.length*size+53
+ label(read('target'),36,base,26,615,'#d2dbe1','sans-serif')
+ let ty=plain?(v?858:503):v?1066:584
+ if(plain){
+  label(read('timerLabel').toUpperCase(),36,ty-(v?204:124),23,600,c,'sans-serif')
+  label(read('time'),32,ty,v?186:110,612,c)
+ }else{
+  label(read('timerLabel').toUpperCase(),36,ty,22,204,c,'sans-serif')
+  label(read('time'),288,ty,v?85:68,355,c)
+ }
+ const foot=v?1128:630
+ box(36,foot-32,625,2,'#596065')
+ label(read('cue').toUpperCase(),36,foot,18,180,c,'sans-serif')
+ label(read('total'),490,foot,18,171)
+ label(read('following'),36,foot+41,31,620)
+ box(36,foot+60,625,8,'#42484c')
+ box(36,foot+60,625*s.h.length/q.length,8,c)
+ if(q.length<=60){
+  const step=625/q.length
+  if(s.h.length<q.length)box(36+step*s.h.length,foot+60,step,8,'#f4f6f1')
+  for(let j=1;j<q.length;j++)box(36+step*j-1,foot+60,2,8,'#101417')
+ }
+ ctx.restore()
+}
+
+const soundOn=()=>{try{return localStorage.getItem('bnbSound')!=='off'}catch{return true}}
+// Coaching stays on this controller, outside session state and backups.
+const coach={enabled:false,exercise:true,timer:true,count:true,rate:1,volume:.85}
+let previousVoice=null,currentSpeech=null
+const nativeCoach=window.BnbFiles?.coachSpeak
+function silence(){
+ try{
+  if(nativeCoach)window.BnbFiles.coachStop()
+  else if(currentSpeech)window.speechSynthesis.cancel()
+ }catch{}
+ currentSpeech=null
+}
+function sayCue(text){
+ if(tv||!coach.enabled||document.hidden||!soundOn())return
+ silence()
+ let status=$('coachStatus')
+ try{
+  if(nativeCoach){
+   window.BnbFiles.coachSpeak(text,coach.rate,coach.volume)
+  }else{
+   let synth=window.speechSynthesis
+   let voice=synth?.getVoices().find(v=>v.localService&&/^en(-|_|$)/i.test(v.lang))
+   if(!voice)throw Error()
+   let msg=new SpeechSynthesisUtterance(text)
+   msg.voice=voice;msg.lang=voice.lang;msg.rate=coach.rate;msg.volume=coach.volume
+   msg.onerror=()=>{if(currentSpeech===msg)status.textContent='Speech unavailable. Try a local English voice.'}
+   currentSpeech=msg;synth.speak(msg)
+  }
+  status.textContent=text
+ }catch{status.textContent='No local English voice ready. Install one or retry Test voice.'}
+}
+function coachTick(key,left,len,kind,x,i){
+ const prev=previousVoice
+ const state=!s.start?'idle':s.stopped?'stop':s.finish?'finish':key||'lift'+i
+ previousVoice={state,left,paused:!!s.paused}
+ if(!prev||!coach.enabled||!soundOn()||document.hidden)return
+ const changed=prev.state!==state
+ if(changed||lastCue.moved||!!s.paused!==prev.paused)silence()
+ if(s.paused||prev.paused||state==='idle'||state==='stop')return
+ if(changed){
+  if(state==='finish'){if(coach.timer)sayCue('Workout complete.');return}
+  if(key==='idone'){if(coach.timer)sayCue('Intervals complete.');return}
+  if(key.startsWith('i')){if(coach.timer)sayCue(kind);return}
+  if(key.startsWith('r')){
+   if(coach.timer&&left>=4)sayCue('Rest. '+left+' seconds.')
+   return
+  }
+  if(x&&coach.exercise)sayCue(x.n.replace(/\bRDL\b/gi,'Romanian deadlift')+'. Set '+x.j+'. '+x.r+(x.r===1?' rep.':' reps.'))
+  else if(coach.timer&&prev.state.startsWith('r')&&prev.left<=1&&s.end)sayCue('Go.')
+  return
+ }
+ if(lastCue.moved||!key||left>=prev.left||left<1)return
+ if(coach.count&&left<=3&&len>=6)sayCue(String(left))
+ else if(coach.timer&&len>=20&&left<=len/2&&prev.left>len/2)sayCue('Halfway.')
+}
+if(!tv){
+ try{let saved=JSON.parse(localStorage.getItem('bnbCoach09')||'{}')
+ for(let k of Object.keys(coach))if(typeof saved[k]===typeof coach[k])coach[k]=saved[k]}catch{}
+ function settings(){
+  $('coachStatus').textContent=!coach.enabled?'Voice off':!soundOn()?'Turn on Sounds on this device.':'Local English voice · Controller only'
+  $('voiceTest').disabled=!coach.enabled||!soundOn()
+  $('voiceRate').textContent=coach.rate.toFixed(1)+'×'
+  $('voiceVolume').textContent=Math.round(coach.volume*100)+'%'
+ }
+ for(let k of Object.keys(coach)){
+  let input=$('voice_'+k),field=typeof coach[k]==='boolean'?'checked':'value'
+  input[field]=coach[k]
+  input.oninput=()=>{silence();coach[k]=field==='checked'?input.checked:+input.value
+   try{localStorage.setItem('bnbCoach09',JSON.stringify(coach))}catch{}settings()}
+ }
+ $('voiceTest').onclick=()=>sayCue('Back squat. Set one. Eight reps.')
+ $('voiceRepeat').onclick=()=>{
+  if(!coach.enabled||!soundOn())return settings()
+  let x=q[s.h.length]
+  if(s.paused)return sayCue('Paused.')
+  if(s.int){
+   let part=where(s.int,Math.max(0,Date.now()-s.int[3]))
+   return sayCue(part.done?'Intervals complete.':part.ph[0]+'. '+part.left+' seconds.')
+  }
+  if(s.end>Date.now())return sayCue('Rest. '+Math.ceil((s.end-Date.now())/1000)+' seconds.')
+  if(x&&!s.stopped)sayCue(x.n+'. Set '+x.j+'. '+x.r+' reps.')
+ }
+ window.addEventListener('visibilitychange',()=>{silence();previousVoice=null})
+ window.addEventListener('pagehide',silence)
+ window.updateCoach=settings
+ settings()
+}
+
 function render(){
 queue();let i=s.h.length,x=s.stopped?undefined:q[i],next=s.stopped?undefined:q[i+1],now=s.paused||s.finish||(Date.now()+(s.skew||0)),elapsed=s.start?Math.max(0,Math.floor((now-s.start)/1000)):0,left=Math.max(0,Math.ceil((s.end-now)/1000)),interval=s.int
 let phase=x?'Block '+x.b+' · Set '+x.j+' / '+x.k:s.stopped?'Workout stopped':'Session complete',name=x?.n||(s.stopped?'Workout stopped':'Workout complete'),sub=next?'Next · '+next.n:'Final set'
@@ -218,6 +440,7 @@ if(bar){   // bar: the big clock is the rest timer only; the session is the stri
  $('time').textContent=counting?clock:s.finish?fmt(elapsed):fmt(s.r||0)
  $('time').className=counting||s.finish?'':'idle'
  $('sesh').textContent=s.finish?'':'Session '+fmt(elapsed)}
+syncShape()
 if(tv)return
 $('phase').textContent=phase;$('move').textContent=name;$('elapsed').textContent=fmt(elapsed);$('clock').textContent=clock;$('next').textContent=x?sub:s.stopped?sub:'All sets logged';$('count').textContent=count;$('bar').value=i/q.length
 $('action').textContent=interval?'Exit intervals':left?'Skip rest':!x?'Restart':s.start?'Complete set':'Start workout'
@@ -225,11 +448,10 @@ $('action').disabled=!!s.paused;$('pauseBtn').disabled=!s.start||!x;$('pauseBtn'
 let what=interval?'intervals':left?'rest':'workout';$('tStop').textContent='Stop '+what;$('tRestart').textContent='Restart '+what
 $('tStop').disabled=!s.start||!!s.finish;$('tRestart').disabled=!s.start;$('tReset').disabled=!s.start
 let clockOn=!!s.start&&!s.finish;$('minus10').disabled=$('plus10').disabled=!clockOn;$('back').disabled=$('fwd').disabled=!clockOn||!(interval||left)
-cues(cueKey,left,cueLen,name);keepAwake(clockOn)
+coachTick(cueKey,left,cueLen,name,x,i);cues(cueKey,left,cueLen,name);keepAwake(clockOn)
 }
 // Sounds: Web Audio beeps on the controller only (the display stays quiet, so a stream doesn't hear them twice).
 let audio=null,lastCue={key:'',left:0},wakeWanted=null,wake=null
-const soundOn=()=>{try{return localStorage.getItem('bnbSound')!=='off'}catch{return true}}
 function unlockAudio(){try{if(!audio&&window.AudioContext)audio=new AudioContext();if(audio?.state==='suspended')audio.resume()}catch{}}
 function tone(f,ms,when=0){if(!audio)return;let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+when;o.frequency.value=f;o.connect(g);g.connect(audio.destination)
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+ms/1000);o.start(t);o.stop(t+ms/1000+.05)}
@@ -250,12 +472,178 @@ function keepAwake(on){if(on===wakeWanted)return;wakeWanted=on
  try{window.BnbFiles?.awake?.(on)}catch{}
  let nav=window.navigator;if(on&&nav?.wakeLock&&!wake)nav.wakeLock.request('screen').then(l=>{wake=l;l.onrelease=()=>{wake=null}}).catch(()=>{})
  if(!on&&wake){wake.release();wake=null}}
+// The builder edits a day-specific draft. Only Save changes the session.
+const catalogue={
+ Legs:'Back squat|Front squat|Zercher squat|Heel-elevated goblet squat|Sumo squat|Bulgarian split squat|Static split squat|Archer squat|Walking lunge|Reverse lunge|Pendulum press|Single-leg extension|Leg press|Tibialis raise|Standing calf raise',
+ Hips:'Romanian deadlift|Stiff-leg deadlift|Single-leg RDL|Adductor RDL|Hip thrust|Glute bridge|Standing leg curl|Seated leg curl|Nordic curl|Hip abduction|Hip adduction|Kettlebell swing',
+ Chest:'Bench press|Incline bench press|Flat dumbbell press|Incline dumbbell press|Weighted ring push-up|Push-up|Weighted dip|Cable fly',
+ Back:'Chin-up|Weighted chin-up|Pull-up|Lat pulldown|Landmine row|Bent-over row|Single-arm row|Seated cable row|Inverted row|Shrug',
+ Shoulders:'Military press|Seated shoulder press|Lateral raise|Front raise|Reverse fly|Face pull|High pull',
+ Arms:'EZ-bar curl|Barbell curl|Hammer curl|Preacher curl|Incline curl|Skull crusher|Overhead extension|Triceps pushdown',
+ Core:'Dead bug|Ab wheel rollout|Toes to bar|Hanging knee raise|Copenhagen hip lift|Bird dog|Cable wood chop|Ball slam|Burpee'
+}
+function parsePlan(raw){
+ let rows=raw.trim().split('\n'),groups=new Map()
+ if(rows.length>40)throw Error('Use at most 40 exercises.')
+ rows.forEach((line,i)=>{
+  let fields=line.split(',').map(v=>v.trim()),[b,n,k,r]=fields
+  if(fields.length!==4||!/^\w{1,3}$/.test(b)||!n||n.length>40||!/^([1-9]|1\d|20)$/.test(k)||!/^\d{1,3}$/.test(r)||+r<1)throw Error('Check line '+(i+1)+'. Example A,Squat,4,10. Use 1–20 sets and 1–999 reps.')
+  if(!groups.has(b))groups.set(b,[])
+  groups.get(b).push({b,n,k,r})
+ })
+ return [...groups.values()]
+}
+function serialize(groups){return groups.flat().map(t=>[t.b,t.n,t.k,t.r].join(',')).join('\n')}
+function blockKind(n){return ['','Straight sets','Superset','Tri-set'][n]||'Circuit'}
+function restAfter(i){
+ const v=q[i],next=q[i+1]
+ return !s.roundOnly?.[s.d]||!next||next.b!==v.b||next.j!==v.j
+}
+let draftDay=-1,groups=[],rawDirty=false
+const draftKey=()=> 'bnbDraft10-'+s.d
+function loadBuilder(){
+ if(draftDay===s.d)return
+ draftDay=s.d
+ $('muscle').value='All'
+ let draft
+ try{draft=JSON.parse(localStorage.getItem(draftKey())||'null')}catch{}
+ groups=parsePlan(s.plans[s.d])
+ $('roundRest').checked=draft?.round??!!s.roundOnly?.[s.d]
+ $('dest').value='+'
+ $('findMove').value=''
+ rawDirty=false
+ if(draft){
+  try{groups=draft.text?parsePlan(draft.text):[]}catch{rawDirty=true;$('plan').value=draft.text}
+ }
+ drawBuilder()
+ $('draftStatus').textContent=rawDirty?'Draft needs correction in the text editor.':draft?'Unsaved draft restored.':'Editing the saved plan.'
+}
+function totals(){
+ let rows=groups.flat()
+ $('summaryPlan').textContent=rows.length+' exercises · '+rows.reduce((sum,t)=>sum+(+t.k||0),0)+' sets'
+}
+function rememberDraft(){
+ if(!rawDirty)$('plan').value=serialize(groups)
+ totals()
+ try{localStorage.setItem(draftKey(),JSON.stringify({text:$('plan').value,round:$('roundRest').checked}))
+ $('draftStatus').textContent='Draft saved on this device. Save & restart to train.'}
+ catch{$('draftStatus').textContent='Draft storage unavailable. Save before leaving.'}
+}
+function applyDraft(){
+ try{groups=parsePlan($('plan').value);rawDirty=false;return true}
+ catch(e){$('draftStatus').textContent=e.message;alert(e.message);return false}
+}
+function freeBlock(){return [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ',...Array.from({length:41},(_,i)=>'B'+i)].find(id=>!groups.some(v=>v[0]?.b===id))}
+function renderLibrary(){
+ let term=$('findMove').value.trim(),area=$('muscle').value,box=$('matches')
+ box.replaceChildren()
+ let pool=new Map()
+ function include(n){if(n&&keyName(n).includes(keyName(term)))pool.set(keyName(n),n)}
+ for(let [category,names] of Object.entries(catalogue))if(area==='All'||area===category)names.split('|').forEach(include)
+ if(area==='All'||area==='My plans')for(let p of s.plans)parsePlan(p).flat().forEach(t=>include(t.n))
+ function choice(n,custom){
+  let btn=add(box,'button',custom?'Create “'+n+'”':n)
+  btn.onclick=()=>{
+   if(rawDirty)return alert('Apply the text edits first.')
+   if(groups.flat().length>=40)return alert('Maximum 40 exercises.')
+   if(n.includes(','))return alert('Exercise names cannot contain commas.')
+   let b=$('dest').value,g=groups.find(v=>v[0].b===b)
+   if(!g){
+    b=freeBlock()
+    groups.push(g=[])
+   }
+   g.push({b,n,k:g[0]?.k||'3',r:'12'})
+   rememberDraft();drawBuilder(b)
+   $('draftStatus').textContent=n+' added to block '+b+' · Draft'
+  }
+ }
+ if(term&&!pool.has(keyName(term)))choice(term,true)
+ for(let n of pool.values())choice(n,false)
+ if(!pool.size&&!term)add(box,'p','Type an exercise name to create one.')
+}
+function drawBuilder(target=$('dest').value){
+ totals()
+ if(!rawDirty)$('plan').value=serialize(groups)
+ $('dest').replaceChildren();$('dest').add(new Option('New block','+'))
+ $('blocks').replaceChildren()
+ function control(parent,text,desc,disabled,run){
+  let btn=add(parent,'button',text)
+  btn.setAttribute?.('aria-label',desc);btn.disabled=disabled
+  btn.onclick=()=>{if(rawDirty)return alert('Apply the text edits first.');run();rememberDraft();drawBuilder()}
+ }
+ function arrows(parent,arr,i,what){
+  for(let offset of [-1,1]){
+   let j=i+offset
+   control(parent,offset<0?'↑':'↓','Move '+what+(offset<0?' up':' down'),!arr[j],()=>{[arr[i],arr[j]]=[arr[j],arr[i]]})
+  }
+ }
+ groups.forEach((g,gi)=>{
+  let b=g[0].b
+  $('dest').add(new Option('Block '+b,b))
+  let card=add($('blocks'),'div','','blockCard'),head=add(card,'div','','row')
+  add(head,'h3',b+' · '+blockKind(g.length))
+  let buttons=add(head,'div','','row')
+  arrows(buttons,groups,gi,'block '+b)
+  g.forEach((t,i)=>{
+   let row=add(card,'div','','moveEditor')
+   function field(parent,key,title,max){
+    let input=add(parent,'input','')
+    input.setAttribute?.('aria-label',title+' '+b+(i+1))
+    if(key==='n')input.maxLength=40
+    else{input.type='number';input.min=1;input.max=max;input.inputMode='numeric'}
+    input.value=t[key]
+    input.oninput=()=>{if(rawDirty){input.value=t[key];return alert('Apply the text edits first.')}t[key]=input.value;rememberDraft()}
+   }
+   field(row,'n','Exercise')
+   let transfer=add(row,'select','','transfer')
+   if(transfer.add){
+    transfer.setAttribute('aria-label','Move '+t.n+' to block')
+    transfer.add(new Option('Move to…',''))
+    for(let other of groups)if(other!==g)transfer.add(new Option('Block '+other[0].b,other[0].b))
+    transfer.add(new Option('New block','+'))
+    transfer.onchange=()=>{
+     if(rawDirty){transfer.value='';return alert('Apply the text edits first.')}
+     if(!transfer.value)return
+     let dest=groups.find(v=>v[0].b===transfer.value)
+     if(!dest){dest=[];groups.push(dest)}
+     t.b=dest[0]?.b||freeBlock()
+     g.splice(i,1);if(!g.length)groups.splice(gi,1)
+     dest.push(t);rememberDraft();drawBuilder(t.b)
+    }
+   }
+   let numbers=add(row,'div','','numbers')
+   field(add(numbers,'label','Sets'),'k','Sets',20)
+   field(add(numbers,'label','Reps'),'r','Reps',999)
+   arrows(numbers,g,i,t.n)
+   control(numbers,'×','Remove '+t.n,false,()=>{g.splice(i,1);if(!g.length)groups.splice(gi,1)})
+  })
+ })
+ $('dest').value=groups.some(g=>g[0].b===target)?target:'+'
+ renderLibrary()
+}
+if(!tv){
+ for(let cat of ['All','My plans',...Object.keys(catalogue)])$('muscle').add(new Option(cat,cat))
+ $('findMove').oninput=$('muscle').onchange=renderLibrary
+ $('plan').oninput=()=>{rawDirty=true;rememberDraft()}
+ $('applyText').onclick=()=>{if(applyDraft()){rememberDraft();drawBuilder()}}
+ $('roundRest').onchange=rememberDraft
+ $('discard').onclick=()=>{if(confirm('Discard changes for this day?')){localStorage.removeItem(draftKey());draftDay=-1;loadBuilder()}}
+ $('save').onclick=()=>{
+  if(!applyDraft())return
+  let before=s
+  restart(s.d,serialize(groups),$('roundRest').checked)
+  if(s===before)return
+  try{if($('warning').textContent)return;localStorage.removeItem(draftKey())}catch{}
+  draftDay=-1;loadBuilder();showPage('Train')
+ }
+}
+
 function refresh(){
 render();if(tv)return
-$('day').value=s.d;$('plan').value=s.plans[s.d];$('rest').value=s.r
+$('day').value=s.d;if(draftDay!==s.d)loadBuilder();$('rest').value=s.r
 let i=s.h.length,x=q[i];$('reps').value=x?.r||'';$('kg').value=s.h.filter((v,j)=>q[j].n===x?.n).at(-1)?.kg??''
 $('list').replaceChildren();$('log').replaceChildren()
-for(let [j,v] of q.entries()){if(v.j===1){let e=document.createElement('article');e.textContent=v.b+' · '+v.n;let z=document.createElement('span');z.textContent=q.slice(0,i).filter(t=>t.n===v.n&&t.b===v.b).length+'/'+v.k+' × '+v.r;e.append(z);if(x?.n===v.n&&x.b===v.b)e.className='active';$('list').append(e)}
+for(let [j,v] of q.entries()){if(v.j===1){let e=document.createElement('article');e.textContent=v.b+' · '+v.n;let z=document.createElement('span');z.textContent=q.slice(0,i).filter(t=>t.slot===v.slot&&t.b===v.b).length+'/'+v.k+' × '+v.r;e.append(z);if(x?.slot===v.slot&&x?.b===v.b)e.className='active';$('list').append(e)}
 if(j<i){let e=document.createElement('p');e.textContent=v.n+' · '+s.h[j].r+' reps · '+(s.h[j].kg||'0')+' kg';$('log').append(e)}}
 }
 // Session history and personal targets stay on the controller.
@@ -386,7 +774,7 @@ if(!tv){
 
 function commit(visual=false){if(visual)render();else {refresh();archive();dashboard()}let data=JSON.stringify(s);try{localStorage.setItem('bnbPilot',data)}catch{$('warning').textContent='Session storage unavailable. Export history before leaving.'}for(let w of [win,barWin])if(w&&!w.closed)w.postMessage(data,'*')
 if(lan)pending=pending.then(async()=>{let r=await fetch(url,{method:'POST',body:JSON.stringify([JSON.parse(data),Date.now()])});if(!r.ok)throw Error();$('status').textContent='Display sync active'}).catch(()=>$('status').textContent='Sync failed. Check connection.')}
-function restart(d=s.d,plan){if(s.start&&!s.finish&&!confirm('Leave this workout? Logged sets will be saved as a partial session.'))return refresh();if(s.h.length&&!archive(true))return refresh();let plans=s.plans;if(plan)plans[d]=plan;s={...fresh(d),plans,r:s.r,color:s.color,show:s.show};commit()}
+function restart(d=s.d,plan,round){if(s.start&&!s.finish&&!confirm('Leave this workout? Logged sets will be saved as a partial session.'))return refresh();if(s.h.length&&!archive(true))return refresh();let plans=s.plans.slice(),roundOnly={...s.roundOnly};if(plan){plans[d]=plan;if(round!=null)roundOnly[d]=round}s={...fresh(d),plans,roundOnly,r:s.r,color:s.color,show:s.show,shape:s.shape};commit()}
 if(tv){document.body.className=location.hash==='#bar'?'tv bar':'tv';document.ondblclick=e=>{if(!e.target.closest('#deck'))document.documentElement.requestFullscreen()}
 onmessage=e=>{if(e.source===opener&&opener){s=JSON.parse(e.data);refresh()}}
 if(opener)opener.postMessage('ready','*')
@@ -401,8 +789,8 @@ $('openTV').onclick=()=>win=open(location.href.split('#')[0]+'#display','bnbStag
 onmessage=e=>{if(e.data==='ready'&&e.source&&(e.source===win||e.source===barWin))e.source.postMessage(JSON.stringify(s),'*')}
 $('openBar').onclick=()=>barWin=open(location.href.split('#')[0]+'#bar','bnbBar','popup,width=1280,height=150')
 $('day').onchange=e=>restart(+e.target.value);$('reset').onclick=()=>restart()
-$('save').onclick=()=>{let p=$('plan').value.trim(),lines=p.split('\n');if(lines.length>40||lines.some(l=>{let a=l.split(',').map(v=>v.trim());return a.length!==4||!/^\w{1,3}$/.test(a[0])||!a[1]||a[1].length>40||!/^([1-9]|1\d|20)$/.test(a[2])||!/^\d{1,3}$/.test(a[3])||+a[3]<1}))return alert('Use up to 40 lines like A,Squat,4,10. Maximum 20 sets and 40 characters per name.');restart(s.d,p)}
-$('action').onclick=()=>{let t=Date.now();if(s.int)delete s.int;else if(s.end>t)s.end=0;else if(s.finish)return restart();else if(!s.start){s.start=t;s.sid=String(t)}else{for(let id of ['reps','kg','rest'])if(!$(id).reportValidity())return;s.r=+$('rest').value;s.h.push({r:+$('reps').value,kg:$('kg').value});if(s.h.length===q.length)s.finish=t;else s.end=t+s.r*1000}commit()}
+
+$('action').onclick=()=>{let t=Date.now();if(s.int)delete s.int;else if(s.end>t)s.end=0;else if(s.finish)return restart();else if(!s.start){s.start=t;s.sid=String(t)}else{for(let id of ['reps','kg','rest'])if(!$(id).reportValidity())return;s.r=+$('rest').value;s.h.push({r:+$('reps').value,kg:$('kg').value});if(s.h.length===q.length)s.finish=t;else s.end=restAfter(s.h.length-1)?t+s.r*1000:0}commit()}
 $('pauseBtn').onclick=()=>{let t=Date.now();if(s.paused){let delta=t-s.paused;s.start+=delta;s.end+=delta;if(s.int)s.int[3]+=delta;s.paused=0}else s.paused=t;commit()}
 $('undo').onclick=()=>{let v=s.h.pop();s.finish=s.end=s.stopped=0;commit();$('reps').value=v.r;$('kg').value=v.kg}
 // Timer buttons act on the clock that is running: intervals, then rest, then the whole workout.
@@ -442,7 +830,7 @@ function step(dir){let t=s.paused||Date.now()
  lastCue.moved=1;commit()}
 $('minus10').onclick=()=>jump(-10);$('plus10').onclick=()=>jump(10);$('back').onclick=()=>step(-1);$('fwd').onclick=()=>step(1)
 try{$('sound').checked=soundOn()}catch{}
-$('sound').onchange=e=>{try{localStorage.setItem('bnbSound',e.target.checked?'on':'off')}catch{};if(e.target.checked){unlockAudio();tone(660,130)}}
+$('sound').onchange=e=>{try{localStorage.setItem('bnbSound',e.target.checked?'on':'off')}catch{};silence();window.updateCoach();if(e.target.checked){unlockAudio();tone(660,130)}}
 window.addEventListener('pointerdown',unlockAudio)
 window.addEventListener('visibilitychange',()=>{if(!document.hidden&&wakeWanted){wakeWanted=null;render()}})
 commit()}
@@ -462,8 +850,10 @@ function controls(){
  $('hold').disabled=$('stop').disabled=!active||busy
  $('hold').textContent=recorder?.state==='paused'?'Resume clip':'Pause clip'
  $('layout').disabled=!camera
- screenMix.hidden=!(camera||active)
+ $('shape').disabled=active||busy
+ screenMix.hidden=!(camera||active||(!bar&&applied&&applied!=='landscape'))
  $('stage').hidden=!screenMix.hidden
+ if(!screenMix.hidden&&loop)draw()
  if(!screenMix.hidden&&!loop) {draw();loop=setInterval(draw,40)}
  if(screenMix.hidden&&loop){clearInterval(loop);loop=0}
 }
@@ -479,6 +869,11 @@ function picture(x,y,w,h){
 function draw(){
  const c=s?.color||'#ceff57',layout=camera?$('layout').value:'stats'
  const full=layout==='wide',split=layout==='side',pip=layout==='inset'
+ if(applied==='vertical'||applied==='square'){
+  compact(c,layout)
+  if(recorder)$('duration').textContent=(pauseTime?'Paused ':'● REC ')+fmt(Math.floor(((pauseTime||Date.now())-started-frozen)/1000))
+  return
+ }
  box(0,0,1280,720,'#101417')
  if(full){picture(0,0,1280,720);box(0,0,1280,82,'#101417e6');box(0,493,1280,227,'#101417ef')}
  if(split){picture(0,0,644,720);box(644,0,5,720,c)}
@@ -584,6 +979,8 @@ if(tv){
  reveal()
 }
 
+$('shape').onchange=e=>{s.shape=e.target.value;commit(true)}
+mediaReady=true
 if(tv&&lan&&!opener)s=null;if(s)refresh();setInterval(()=>{if(s&&(!tv||last))render()},200)
 const native=!!window.BnbFiles
 let currentPage='Train',pendingFile=null
