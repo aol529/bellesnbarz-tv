@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101315"><title>Belle’s n’ Barz TV · Guide</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101315;color:#f6f6ee;font:17px/1.6 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:24px 18px 80px}
+h1{font-size:34px;line-height:1.15;margin:8px 0 6px}h1 span,h2 .n{color:#ceff57}
+h2{font-size:25px;margin:46px 0 10px;padding-top:12px;border-top:1px solid #ffffff22}h3{font-size:19px;margin:24px 0 6px;color:#ceff57}
+a{color:#ceff57}code{background:#1f262a;padding:2px 6px;border-radius:6px;font-size:.92em;overflow-wrap:anywhere}
+.lead{font-size:19px;color:#d0d7da}.small{font-size:14px;color:#9aa3a8}
+nav.toc{background:#1b2124;border:1px solid #ffffff1f;border-radius:16px;padding:14px 18px;margin:22px 0}nav.toc ol{margin:6px 0;padding-left:22px}nav.toc li{margin:3px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.card{background:#1b2124;border:1px solid #ffffff1f;border-radius:16px;padding:14px 16px}.card b{color:#ceff57}
+ol.steps>li{margin:10px 0}ol.steps>li::marker{color:#ceff57;font-weight:700}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15.5px}th,td{border-bottom:1px solid #ffffff1f;padding:8px 10px;text-align:left;vertical-align:top}th{color:#ceff57;font-weight:600}
+.tip,.warn{border-left:4px solid #ceff57;background:#ceff5712;padding:10px 14px;border-radius:0 12px 12px 0;margin:14px 0}.warn{border-color:#ff9186;background:#ff918614}
+kbd{background:#262b31;border:1px solid #ffffff2e;border-radius:6px;padding:1px 6px;font:14px system-ui}
+pre{background:#1f262a;padding:12px 14px;border-radius:12px;overflow:auto;font-size:15px}
+.top{position:fixed;right:14px;bottom:14px;background:#262b31;border:1px solid #ffffff2e;border-radius:12px;padding:8px 12px;text-decoration:none;color:#f6f6ee;font-size:14px}
+</style>
+<main>
+<p class="small"><a href="https://aol529.github.io/bellesnbarz-tv/">← Open the app</a></p>
+<h1>Belle’s n’ Barz <span>TV</span> · Getting started</h1>
+<p class="lead">A gym companion that runs your workout set by set, times your rests and intervals, keeps your records, and turns the session into a show: on a TV, or live on YouTube with your phone as the camera.</p>
+<p>Start with section 1. Each later section adds one thing, so stop wherever you have what you need.</p>
+
+<nav class="toc"><b>Contents</b><ol>
+<li><a href="#need">What you need</a></li>
+<li><a href="#quick">Your first workout in five minutes</a></li>
+<li><a href="#plan">Make the plan yours</a></li>
+<li><a href="#clock">The clocks: rest, intervals and sounds</a></li>
+<li><a href="#records">Progress, targets, history and backups</a></li>
+<li><a href="#tv">Show the workout on a TV or second screen</a></li>
+<li><a href="#remote">Control it from your phone</a></li>
+<li><a href="#camera">Your phone as the camera</a></li>
+<li><a href="#youtube">Go live on YouTube with OBS</a></li>
+<li><a href="#record">Record clips without OBS</a></li>
+<li><a href="#privacy">Privacy and safety</a></li>
+<li><a href="#help">Troubleshooting</a></li>
+</ol></nav>
+
+<h2 id="need"><span class="n">1.</span> What you need</h2>
+<div class="cards">
+<div class="card"><b>Just training</b><br>A phone, tablet or computer with a modern browser (Chrome, Safari, Edge or Firefox). Nothing to install: open <a href="https://aol529.github.io/bellesnbarz-tv/">aol529.github.io/bellesnbarz-tv</a>.</div>
+<div class="card"><b>A TV or second screen</b><br>A computer connected to the TV (HDMI or screen casting). Optional: your phone as a remote, which needs Python 3 on the computer (section 7).</div>
+<div class="card"><b>Streaming or recording</b><br>OBS Studio (free, <a href="https://obsproject.com">obsproject.com</a>) on a Windows, Mac or Linux computer, a YouTube channel, and a phone to film with. Phone and computer on the same Wi-Fi.</div>
+</div>
+<p class="small">Everything you log stays in the browser on the device you train with. There is no account. Back up from History now and then (section 5).</p>
+
+<h2 id="quick"><span class="n">2.</span> Your first workout in five minutes</h2>
+<ol class="steps">
+<li>Open <a href="https://aol529.github.io/bellesnbarz-tv/">the app</a> on the device you’ll hold or keep beside you in the gym. On a phone, use the browser’s menu › <b>Add to Home screen</b> so it opens like an app.</li>
+<li>Pick today’s workout in the menu at the top (Mon · Quads, Tue · Chest &amp; Back …). These six are examples; section 3 shows how to change them.</li>
+<li>On <b>Train</b>, check <b>Reps</b>, <b>Load · kg</b> (total weight you lift) and <b>Rest · s</b> (seconds of rest after the set).</li>
+<li>Tap <b>Start workout</b>. The session clock starts.</li>
+<li>Do the set, then tap <b>Complete set</b>. Your set is logged and the rest countdown starts. Fix the reps or load first if they changed.</li>
+<li>Rest. You’ll hear <b>3-2-1</b> beeps and a <b>rest over</b> tone (and feel a buzz on phones). Tap <b>Skip rest</b> to go early.</li>
+<li>Repeat until the last set. The workout saves itself to <b>History</b>.</li>
+</ol>
+<div class="tip">Made a mistake? <b>Undo</b> takes back the last logged set. <b>Pause</b> freezes every clock (handy for a phone call).</div>
+
+<h2 id="plan"><span class="n">3.</span> Make the plan yours</h2>
+<p>Open <b>Plan › Edit workout</b>. Each line is one exercise: <code>block, exercise, sets, reps</code>.</p>
+<pre>A,Back squat,5,5
+B,Bench press,4,8
+B,Chin-up,4,8
+C,Hanging knee raise,3,12</pre>
+<ul>
+<li><b>Same block letter = superset.</b> Bench press and chin-up above alternate: bench, chin-up, bench, chin-up … before block C starts.</li>
+<li><b>One exercise in a block = straight sets.</b> All five squat sets come first.</li>
+<li>Up to 40 lines, 20 sets per exercise, names up to 40 characters.</li>
+<li>Tap <b>Save &amp; restart</b>. Each day keeps its own plan.</li>
+</ul>
+<p class="small">Use the same exercise name every time (Bench press, not bench/Bench Press 2) so your records line up. Use different names for different equipment, e.g. “DB bench press”.</p>
+
+<h2 id="clock"><span class="n">4.</span> The clocks: rest, intervals and sounds</h2>
+<h3>Clock buttons</h3>
+<p>They always act on the clock that’s running: intervals first, then rest, then the workout.</p>
+<table><tr><th>Button</th><th>During rest</th><th>During intervals</th><th>While lifting</th></tr>
+<tr><td><b>−10 s / +10 s</b></td><td>Less / more rest</td><td>Jump back / forward 10 s</td><td>Adjust the session time</td></tr>
+<tr><td><b>⏮</b></td><td>Restart the rest</td><td>Start of this phase (the one before if it just began)</td><td>–</td></tr>
+<tr><td><b>⏭</b></td><td>Skip the rest</td><td>Next phase</td><td>–</td></tr>
+<tr><td><b>Pause</b></td><td colspan="3">Freezes all clocks until you press Resume</td></tr>
+<tr><td><b>Stop</b></td><td>End the rest</td><td>End intervals, back to lifting</td><td>End the workout; logged sets save as a partial session</td></tr>
+<tr><td><b>Restart</b></td><td>Full rest again</td><td>Back to round 1</td><td>Save what you did, start fresh</td></tr>
+<tr><td><b>Reset workout</b></td><td colspan="3">Save logged sets as partial and go back to Ready</td></tr></table>
+<h3>Intervals</h3>
+<p>Open <b>Train › Intervals</b> for timed work: pick a preset (<b>Tabata, EMOM, 30/30, 40/20, Boxing 3×3, Circuit</b>) or set your own get ready, work, recover, rounds, sets, set rest and cool down. Tap <b>Start intervals</b>. Your lifting sets wait; <b>Exit intervals</b> brings you back.</p>
+<h3>Sounds</h3>
+<ul>
+<li><b>3-2-1</b> before a rest or phase ends, a <b>halfway</b> double beep on rests of 20 s or more, a <b>rest over</b> tone and buzz.</li>
+<li>Intervals: a high beep for work, a low beep for recover, a short fanfare at the end.</li>
+<li>Turn them off with <b>Sounds on this device</b>. They play only on the device you control from, never on the TV or stream, so viewers don’t hear them twice.</li>
+<li>The screen stays on during a workout. Phones still need to stay unlocked with the page open; plug in for long sessions.</li>
+</ul>
+<div class="tip">No sound on the first rest? Browsers only allow sound after a tap: tap anything once (Start workout counts).</div>
+
+<h2 id="records"><span class="n">5.</span> Progress, targets, history and backups</h2>
+<ul>
+<li><b>Progress</b>: totals for the last 28 days, your best set for each exercise, and a chart of recent sessions. <b>Set a progression target</b> (e.g. 100 kg × 5) and the app tells you when you hit it. Use 0 kg for a reps-only goal.</li>
+<li><b>History</b>: every finished and partial workout.</li>
+<li><b>Export history &amp; targets</b> saves a backup file. <b>Merge a backup</b> adds it back on another device or browser without overwriting anything.</li>
+</ul>
+<div class="warn">Clearing the browser’s data, using private/incognito mode or switching browsers starts you with an empty history. Export a backup before you change phone or browser.</div>
+
+<h2 id="tv"><span class="n">6.</span> Show the workout on a TV or second screen</h2>
+<ol class="steps">
+<li>Open the app on a computer connected to the TV.</li>
+<li>Click <b>Broadcast ↗</b> (allow the pop-up if the browser asks). A 16:9 workout screen opens in its own window.</li>
+<li>Drag that window to the TV and <b>double-click</b> it for full screen.</li>
+<li>Run the workout from the main window. The TV follows every set, rest and interval.</li>
+</ol>
+<p>Prefer a slim strip along the bottom of the screen? <b>Studio › Open bar ↗</b> opens the <b>bar</b>: current exercise (green), what’s next (red), the rest timer and a session strip on top, one segment per set. <b>Studio › Accent</b> changes the colour.</p>
+
+<h2 id="remote"><span class="n">7.</span> Control it from your phone</h2>
+<p>Keep the computer on the TV or stream and run the workout from your phone. This uses a small program, <code>serve.py</code>, on the computer.</p>
+<ol class="steps">
+<li><b>Install Python 3</b> if needed: <a href="https://www.python.org/downloads/">python.org</a> (Windows and Mac; Linux has it).</li>
+<li><b>Get the files</b>: open <a href="https://github.com/aol529/bellesnbarz-tv">github.com/aol529/bellesnbarz-tv</a> › <b>Code › Download ZIP</b>, and unzip it.</li>
+<li><b>Start it</b>: open a terminal in that folder and run <code>python3 serve.py</code> (Windows: <code>py serve.py</code>). Keep the window open while you train; <kbd>Ctrl</kbd>+<kbd>C</kbd> stops it.</li>
+<li><b>Connect the phone</b>: scan the QR code in the terminal with the phone’s camera and open the link. The terminal says <b>Phone connected</b>. Bookmark it: the link stays the same next time.</li>
+<li><b>Show the screen</b>: open the <b>Desktop</b> link from the terminal in a browser on the computer (full screen with <kbd>F11</kbd>), or the <b>Bar</b> link for the strip.</li>
+</ol>
+<p class="small">Phone can’t connect? Both must be on the same Wi-Fi (not guest Wi-Fi or mobile data). Windows: allow Python on private networks when asked. Mac: allow incoming connections for Python. Linux: serve.py offers to open its port in the firewall and closes it again when you stop. After 20 seconds without a phone, the terminal explains what to check.</p>
+
+<h2 id="camera"><span class="n">8.</span> Your phone as the camera</h2>
+<p>No app, cable or webcam needed: your phone’s browser sends its camera straight to the computer, encrypted.</p>
+<ol class="steps">
+<li>On the computer, open the <b>phone camera page</b>: <a href="https://aol529.github.io/bellesnbarz-tv/cam.html">aol529.github.io/bellesnbarz-tv/cam.html</a> (or add it in OBS, section 9). It shows a QR code.</li>
+<li>Scan the code with the phone you’ll film with and open the link in <b>Chrome</b> (Android) or <b>Safari</b> (iPhone).</li>
+<li>Tap <b>Share camera</b> and allow the camera. Choose <b>Use front camera</b> or rear, and <b>Quality</b> 720p or 1080p (1080p needs strong Wi-Fi).</li>
+<li>Turn the phone <b>sideways</b> for a full 16:9 picture, and prop it up or use a tripod.</li>
+</ol>
+<ul>
+<li>After the first pairing the camera page shows only the camera, never the QR code. Next time, just reopen the page on the phone.</li>
+<li>Each copy of the camera page has its own QR code. Scan the one you’ll actually use (the one in OBS if you stream).</li>
+<li>Keep the phone page open and on screen, and plug the phone in. Use another phone for the remote, or the same phone in split screen.</li>
+<li>A phone can use its camera in one app at a time: close other camera apps first, including this app’s own camera in Studio.</li>
+</ul>
+
+<h2 id="youtube"><span class="n">9.</span> Go live on YouTube with OBS</h2>
+<h3>One-time setup</h3>
+<ol class="steps">
+<li><b>Install OBS Studio</b> from <a href="https://obsproject.com">obsproject.com</a> and open it. If the setup wizard appears, choose “Optimize for streaming”.</li>
+<li><b>Canvas size</b>: Settings › Video › Base (canvas) resolution <b>1920×1080</b>, Output 1920×1080 or 1280×720, <b>30</b> fps.</li>
+<li><b>Connect YouTube</b>: Settings › Stream › Service <b>YouTube – RTMPS</b> › <b>Connect Account</b> (or paste the stream key from YouTube Studio › Create › Go live). The first live stream on a new channel can take up to 24 hours to be enabled by YouTube.</li>
+<li><b>Add the phone camera</b>: Sources › <b>+</b> › <b>Browser</b>, name it “Phone camera”. URL <code>https://aol529.github.io/bellesnbarz-tv/cam.html</code>, width <b>1920</b>, height <b>1080</b>. Click OK, then pair your phone with the QR code in the OBS preview (section 8).</li>
+<li><b>Add the workout graphics</b> on top of the camera (start <code>serve.py</code> first, section 7):
+ <ul><li><b>Bar</b> (recommended over a camera): Sources › + › Browser, URL = the <b>Bar</b> link from the terminal, width 1920, height <b>160</b>. Drag it to the bottom or top edge.</li>
+ <li><b>Full screen</b> graphics: Browser, URL = the <b>Desktop</b> link, 1920×1080.</li>
+ <li>Without serve.py: open <b>Broadcast</b> or <b>Open bar</b> in your browser and add it with <b>Window Capture</b>.</li></ul></li>
+<li><b>Order</b>: in the Sources list the graphics must be <b>above</b> the phone camera. Click the padlock to lock them in place.</li>
+<li><b>Sound</b>: Settings › Audio, pick your microphone. The phone camera page sends video only, so use the computer’s mic or a USB or wireless mic.</li>
+</ol>
+<h3>Every time you stream</h3>
+<ol class="steps">
+<li>Start <code>serve.py</code> on the computer and open the remote on your phone (bookmark).</li>
+<li>Open the camera page on the filming phone and tap <b>Share camera</b>.</li>
+<li>Check framing in the OBS preview, then click <b>Start Streaming</b>.</li>
+<li>Run the workout from the phone remote. The bar and screen update live.</li>
+<li>Click <b>Stop Streaming</b> when you’re done; stop serve.py with <kbd>Ctrl</kbd>+<kbd>C</kbd>.</li>
+</ol>
+<div class="tip">In OBS, right-click a Browser source › <b>Interact</b> to click on its page, e.g. the camera page’s “Show the whole picture” or “New QR code”. If a source looks out of date: Properties › <b>Refresh cache of current page</b>.</div>
+<p class="small">Other ways to get a phone into OBS: iPhone + Mac with Continuity Camera (macOS 13+, iOS 16+, appears as a Video Capture Device); Android + Windows 11 with Phone Link’s connected camera; the DroidCam OBS app and plugin on any phone and computer.</p>
+
+<h2 id="record"><span class="n">10.</span> Record clips without OBS</h2>
+<ol class="steps">
+<li>Open <b>Studio</b> on the device you’ll record with (a computer or phone).</li>
+<li>Choose <b>Front</b> or <b>Rear camera</b>, tap <b>Open camera</b>, and pick a layout: picture in picture, split screen, or camera with a lower third.</li>
+<li>Tick <b>Microphone</b> if you want sound, then <b>Record clip</b>. <b>Pause clip</b> pauses only the recording; the workout keeps running.</li>
+<li><b>Stop clip</b>, then <b>Save clip</b> straight away. Clips are lost when the page closes.</li>
+</ol>
+<p class="small">Clips are 1280×720 with the workout graphics burned in, WebM or MP4 depending on the browser. Record short clips and check the first one for framing and sound.</p>
+
+<h2 id="privacy"><span class="n">11.</span> Privacy and safety</h2>
+<ul>
+<li>Your workouts, records and clips stay on your device. Nothing is uploaded unless you stream it.</li>
+<li><b>Never show the serve.py terminal, its links or a pairing QR code on stream.</b> Anyone with the remote link on your Wi-Fi can change the workout. If one was shown: run <code>python3 serve.py --new-link</code>, or tap “New QR code” on the camera page, and pair again.</li>
+<li>Use serve.py only on your own trusted Wi-Fi, never on public Wi-Fi.</li>
+<li>Ask people before they appear on camera, especially in a shared gym, and check the gym’s filming rules.</li>
+<li>Train safely: use spotters or safeties for heavy lifts. The clock is a guide; rest longer when you need to.</li>
+</ul>
+
+<h2 id="help"><span class="n">12.</span> Troubleshooting</h2>
+<table><tr><th>Problem</th><th>Try this</th></tr>
+<tr><td>No sounds</td><td>Tap the page once; check <b>Sounds on this device</b> and the phone’s media volume; silent mode may mute the browser.</td></tr>
+<tr><td>Phone remote won’t connect</td><td>Same Wi-Fi on both (not guest Wi-Fi), allow Python through the firewall, scan the QR again. Read the terminal’s advice after 20 s.</td></tr>
+<tr><td>OBS shows the QR code, not the camera</td><td>You paired a different copy of the camera page. Scan the QR code shown <b>in OBS</b>, then tap Share camera.</td></tr>
+<tr><td>Camera page is black</td><td>Is the lens covered (phone lying flat)? Tap Share camera on the phone; close other camera apps; keep the phone page on screen.</td></tr>
+<tr><td>“The camera is busy” on the phone</td><td>Another app is using the camera. Close it (including Studio’s camera in this app) and try again.</td></tr>
+<tr><td>Phone camera won’t connect at all</td><td>Use the same Wi-Fi; some guest or work networks block direct connections. Try a home network or the phone’s hotspot.</td></tr>
+<tr><td>The picture is cropped</td><td>Turn the phone sideways, or Interact › “Show the whole picture” on the camera page.</td></tr>
+<tr><td>Bar or screen doesn’t update</td><td>serve.py must be running; refresh the OBS source; use only one controller at a time.</td></tr>
+<tr><td>Broadcast window doesn’t open</td><td>Allow pop-ups for the site, then click Broadcast again.</td></tr>
+<tr><td>Workouts disappeared</td><td>They live in that browser on that device. Use the same browser, and Merge a backup if you have one.</td></tr>
+</table>
+<p class="small" style="margin-top:30px">Belle’s n’ Barz TV · all rights reserved · <a href="https://aol529.github.io/bellesnbarz-tv/">Open the app</a></p>
+</main>
+<a class="top" href="#">↑ Top</a>
+</html>

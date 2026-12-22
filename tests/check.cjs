@@ -150,3 +150,6 @@ for(const f of ['link.js','qrcode.js'])new vm.Script(fs.readFileSync(f,'utf8'),{
 for(const f of ['cam.html','phone.html']){const html=fs.readFileSync(f,'utf8');const code=html.split(/<script>/)[1].split('</script>')[0];new vm.Script(code,{filename:f})}
 assert(fs.readFileSync('link.js','utf8').includes("'bnbtv-link/1:'"))
 console.log('phone camera pages parse')
+{const g=fs.readFileSync('guide.html','utf8'),ids=new Set([...g.matchAll(/id="([a-z]+)"/g)].map(m=>m[1]))
+ for(const [,a] of g.matchAll(/href="#([a-z]+)"/g))assert(ids.has(a),'guide link #'+a)
+ console.log('guide links resolve')}

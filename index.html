@@ -65,7 +65,7 @@ section{border:1px solid #3e4548;background:linear-gradient(115deg,#22292c,#181c
 #deck.floating{position:fixed;z-index:2;right:10px;bottom:10px;max-width:min(580px,95vw);max-height:85dvh;overflow:auto}
 #mic{display:inline;width:auto;accent-color:var(--lime)}
 #deck label{min-width:125px}
-#duration,#record{color:#ff9186}button:disabled{opacity:.48;cursor:default}a.btn{display:inline-block;text-decoration:none;color:inherit;background:#262b31;border:1px solid #ffffff2e;border-radius:10px;padding:8px 12px}
+#duration,#record{color:#ff9186}button:disabled{opacity:.48;cursor:default}.hbtns{display:flex;gap:8px;align-items:center}a.btn{display:inline-block;text-decoration:none;color:inherit;background:#262b31;border:1px solid #ffffff2e;border-radius:10px;padding:8px 12px}
 #clips a{display:block;padding:10px;color:var(--lime)}
 #deck:not(.floating) #studioTab{display:none}
 #mediaStatus{font-size:14px;color:#c1cbd0}
@@ -100,7 +100,7 @@ meter::-webkit-meter-optimum-value{background:var(--lime)}
  .trendRow{font-size:12px;gap:6px}
  #tabProgress{letter-spacing:-.03em}
 }
-</style><main><header><b><svg viewBox="0 0 84 48" aria-hidden="true"><path fill="currentColor" d="M0 21h84v6H0zM6 10h6v28H6zM72 10h6v28h-6zM15 4h8v40h-8zM61 4h8v40h-8z"/><path stroke="#101315" stroke-width="3" fill="currentColor" d="M32 2h32L51 46H19z"/><path fill="#101315" fill-rule="evenodd" d="M36 9h12q13 0 5 14 5 4-1 12-3 4-9 4H27zm5 6-2 6h6q6-6 1-6zm-4 11-2 7h7q7-7 2-7z"/></svg> Belle’s n’ Barz TV</b><button id=openTV>Broadcast ↗</button></header>
+</style><main><header><b><svg viewBox="0 0 84 48" aria-hidden="true"><path fill="currentColor" d="M0 21h84v6H0zM6 10h6v28H6zM72 10h6v28h-6zM15 4h8v40h-8zM61 4h8v40h-8z"/><path stroke="#101315" stroke-width="3" fill="currentColor" d="M32 2h32L51 46H19z"/><path fill="#101315" fill-rule="evenodd" d="M36 9h12q13 0 5 14 5 4-1 12-3 4-9 4H27zm5 6-2 6h6q6-6 1-6zm-4 11-2 7h7q7-7 2-7z"/></svg> Belle’s n’ Barz TV</b><span class=hbtns><a class=btn id=guideLink href="https://aol529.github.io/bellesnbarz-tv/guide.html" target=_blank rel=noopener>Guide</a><button id=openTV>Broadcast ↗</button></span></header>
 <nav id=tabs aria-label="Workspace"><button id=tabTrain>Train</button><button id=tabPlan>Plan</button><button id=tabStudio>Studio</button><button id=tabProgress>Progress</button><button id=tabHistory>History</button></nav><div role=status id=fileStatus></div><div class=row><select id=day></select><small>Session <span id=elapsed>00:00</span></small></div>
 <div id=warning role=alert></div><div id=viewTrain hidden><section><div class=row><small id=phase></small><strong id=clock></strong></div><h1 id=move></h1>
 <div id=previous></div><div id=fields class=row><label>Reps<input id=reps type=number min=1 max=999 required></label><label>Load · kg<input id=kg type=number min=0 max=100000 step=any placeholder="—"></label><label>Rest · s<input id=rest type=number min=0 max=3600 required></label></div>

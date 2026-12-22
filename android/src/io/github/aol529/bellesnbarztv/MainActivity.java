@@ -33,7 +33,12 @@ public class MainActivity extends Activity {
   settings.setAllowContentAccess(false);
   settings.setMediaPlaybackRequiresUserGesture(false);
   web.setWebViewClient(new WebViewClient(){
-   public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest r){return true;}
+   public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest r){
+    // The page never navigates; links to the website (the guide) open in the phone's browser.
+    String u=r.getUrl().toString();
+    if(u.startsWith("https://aol529.github.io/bellesnbarz-tv/"))try{startActivity(new Intent(Intent.ACTION_VIEW,r.getUrl()));}catch(Exception ignored){}
+    return true;
+   }
    public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest r){
     if(HOME.equals(r.getUrl().toString()))try{
      return new WebResourceResponse("text/html","UTF-8",getAssets().open("index.html"));
