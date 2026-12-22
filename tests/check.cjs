@@ -1,0 +1,90 @@
+const vm=require('vm'),assert=require('assert'),fs=require('fs'),code=fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]
+function app(hash){
+let el={},ctx={setTimeout(){},clearTimeout(){},window:{scrollTo(){},addEventListener(){}},location:{hash,protocol:'file:'},localStorage:{getItem(){},setItem(){}},document:{body:{style:{setProperty(){}}},getElementById:k=>el[k]??={setAttribute(){},getContext(){return {}},style:{},add(){},replaceChildren(){},append(){},reportValidity(){return true}},createElement:()=>({append(){}})},Option:class{},setInterval(){},confirm:()=>true,opener:hash?{postMessage(){}}:null}
+vm.createContext(ctx);vm.runInContext(code,ctx);return s=>vm.runInContext(s,ctx)}
+let a=app(''),d=app('#display')
+a("restart(1);$('action').onclick();$('kg').value=30;$('action').onclick()")
+d('s='+a('JSON.stringify(s)')+';refresh()')
+assert(d("$('exercise').textContent").includes('chin'))
+a("$('pauseBtn').onclick();$('pauseBtn').onclick();$('undo').onclick()")
+assert.equal(a("$('kg').value"),30)
+a("$('work').value=20;$('off').value=10;$('rounds').value=8;$('hi').onclick()")
+assert.equal(a("$('move').textContent"),'Work')
+a("$('action').onclick();$('rest').value=0;for(let j=0;j<24;j++)$('action').onclick()")
+assert(a('s.finish'))
+console.log('passed')
+assert(a("$('target').textContent.includes('288 reps')"))
+a("restart(3);$('action').onclick();$('kg').value=42;$('rest').value=60;$('color').onchange({target:{value:'#69dcff'}});$('loadToggle').onclick();$('action').onclick()")
+d('s='+a('JSON.stringify(s)')+';refresh()')
+assert.equal(d("$('following').textContent"),'Romanian deadlift')
+assert(d("$('target').textContent.includes('42 kg')"))
+assert.equal(d("$('timerLabel').textContent"),'Rest')
+assert.equal(d("s.color"),'#69dcff')
+a("restart(0,'A,Barbell between legs static split squat,3,8')")
+assert.equal(a("$('exercise').style.fontSize"),'3.6cqw')
+console.log('studio passed')
+;(async()=>{
+a(`
+let marks=[],files=[],ended=0
+ctx.fillRect=()=>{}
+ctx.fillText=(t,x,y)=>marks.push([t,x,y])
+ctx.drawImage=()=>marks.push(['CAM',0,0])
+let track={stop(){ended++}}
+let fake={getVideoTracks:()=>[track],getTracks:()=>[track],getAudioTracks:()=>[track],addTrack(){}}
+screenMix.captureStream=()=>fake
+video.play=async()=>{}
+video.readyState=4;video.videoWidth=1280;video.videoHeight=720
+let navigator={mediaDevices:{getUserMedia:async()=>fake}}
+let MediaRecorder=class{
+static isTypeSupported(){return true}
+start(){this.state='recording'}
+pause(){this.state='paused'}
+resume(){this.state='recording'}
+stop(){this.ondataavailable({data:{size:30,type:'video/webm'}});this.onstop()}
+}
+let Blob=class{constructor(a,b){this.size=30;this.type=b.type}}
+let URL={createObjectURL:()=>'blob:test'}
+$('clips').prepend=v=>files.push(v)
+`)
+await a("$('cam').onclick()")
+for(let mode of ['inset','side','wide']){
+ a("marks=[];$('layout').value='"+mode+"';draw()")
+ assert(a("marks.some(v=>v[0]==='CAM')&&marks.every(([,x,y])=>x>=0&&x<1280&&y>=0&&y<720)"))
+}
+await a("$('mic').checked=true;$('record').onclick()")
+assert(a("!!recorder"))
+a("$('hold').onclick()");assert(a("recorder.state==='paused'"))
+a("$('hold').onclick();$('stop').onclick()")
+assert(a("!recorder&&files[0].download.endsWith('.webm')&&ended===1"))
+await a("$('cam').onclick()")
+assert(a("!camera&&ended===2"))
+await a("navigator.mediaDevices.getUserMedia=async()=>{throw Error('denied')};$('cam').onclick()")
+assert(a("!camera&&!busy&&$('mediaStatus').textContent.includes('denied')"))
+console.log('simulated camera and recording passed')
+})().catch(e=>{console.error(e);process.exitCode=1})
+;(async()=>{
+const j=app('')
+j("restart(0,'A,Squat,1,8');$('action').onclick();s.sid='111';$('kg').value=50;$('action').onclick()")
+assert.equal(j("journal.sessions.length"),1)
+assert.equal(j("volume(journal.sessions[0].sets)"),400)
+j("commit();commit();$('undo').onclick()")
+assert.equal(j("journal.sessions.length"),0)
+j("$('action').onclick();$('goalKg').value=55;$('goalReps').value=8;$('goalSave').onclick()")
+assert(j("$('recordLine').textContent.includes('Goal pending')"))
+j("restart();$('action').onclick();s.sid='222';$('kg').value=55;$('action').onclick()")
+assert.equal(j("journal.sessions.length"),2)
+assert(j("$('recordLine').textContent.includes('Goal met')"))
+assert(j("!JSON.stringify(s).includes('goals')&&!JSON.stringify(s).includes('sessions')"))
+j("restart(1,'A,Squat,2,8');$('action').onclick();s.sid='333';$('kg').value=100;$('action').onclick();restart(0)")
+assert.equal(j("journal.sessions.length"),3)
+assert(j("journal.sessions.filter(v=>!v.complete).length===1"))
+assert(j("$('recordLine').textContent.includes('55 kg')"))
+const backup=j("JSON.stringify(journal)")
+const restored=app('')
+for(let i=0;i<2;i++)await restored("$('importLog').onchange({target:{files:[{text:async()=>"+JSON.stringify(backup)+"}]}})")
+assert.equal(restored("journal.sessions.length"),3)
+assert.equal(restored("goalFor('squat').kg"),55)
+await restored("$('importLog').onchange({target:{files:[{text:async()=>'{}'}]}})")
+assert(restored("$('importNote').textContent.includes('valid')"))
+console.log('history, partial sessions, goals, undo and merge passed')
+})().catch(e=>{console.error(e);process.exitCode=1})

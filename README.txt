@@ -1,0 +1,29 @@
+Belle’s n’ Barz TV
+
+Open index.html in a desktop browser. Select a day and review Plan → Edit workout before starting. The six templates are examples based on your split. Adjust reps and sets, especially for unilateral exercises. Log total load in kg. Each block alternates through its exercises before the next block starts. Rest starts after every logged set except the last. Use zero for immediate transitions.
+
+Click Broadcast, allow the popup and move it to a second screen. Double-click for fullscreen. Capture that window in OBS at 1920 x 1080. For built-in recording use the instructions below. Nothing is uploaded to YouTube. Keep the controller open. Reloading the controller may require reopening Broadcast.
+
+For phone control on trusted private Wi-Fi, run python3 serve.py on the computer (Windows: py serve.py). Open the printed Phone URL on the phone and the Desktop URL on the computer, including #display. Use one controller. Keep the phone awake. If necessary use your computer’s Wi-Fi IP in the phone link. The display polls twice per second. HTTP is unencrypted and anyone with the link on the network can read and change the workout. Keep URLs out of recordings. Stop with Ctrl+C.
+
+Session data and edited templates stay in the controller browser where storage is available. File and Wi-Fi sessions use separate storage. Completed sessions save automatically. Leaving a workout with logged sets saves a partial session. Intervals run separately from lifting sets. Exit intervals to return to lifting.
+
+Broadcast studio
+Open Studio for the live preview. Pick Lime, Amber, Ice or Rose. Last-set weight is hidden on screen by default. Show last load displays the previous logged set across exercises. The local sync service still receives the complete session. Rest shows the upcoming exercise in large type and the completed exercise below. The final screen totals exercises and logged reps. Use a modern browser with CSS container unit support. The Oswald typeface is embedded for offline use. Its licence is included.
+
+Camera and local recording
+1. Choose ONE recording window. For a desktop with a phone controller, use the Desktop localhost link printed by serve.py. Move the pointer or tap the display to reveal Studio at bottom right. For a single window, open Studio on the controller. Camera and audio stay on that device and in that window. They are never relayed. Camera access may be unavailable on ordinary HTTP phone links.
+2. Select a camera direction before opening the camera. Grant access if prompted. Choose picture in picture, split screen or camera with a lower third. The preview uses a centre crop. Confirm framing before lifting. Close the camera to switch direction.
+3. Choose Microphone before recording if you want sound. Record clip also works without a camera for graphics only. Clip controls are separate from workout controls. Pausing the recording leaves the workout timer running. Closing the studio panel does not stop the camera or recording.
+4. Stop clip, then click Save clip. Save every clip before reloading or closing. Stop releases the microphone. Close camera separately. Clips stay in memory until the page closes. Record short segments and keep the recording window visible and awake. Test a short clip for playback, framing and sound first.
+5. The recording contains a 1280 × 720 canvas at up to 25 fps with workout graphics and optional video. Controls are excluded. File format depends on the browser (WebM or MP4). For OBS window capture, collapse Studio and move the pointer away for three seconds. Keep bystanders out of frame unless they agree to recording.
+
+Progress and records
+Open Progress. Select an exercise and set your own target for a single set. Meeting or exceeding both numbers in one set counts as success. Zero kg makes this a reps-only goal. Targets never increase the load automatically. The controller shows the corresponding set from the last completed workout with that exercise, when available.
+
+The 28-day totals count completed workouts only. Exercise records use the same name across days, ignoring case and extra spaces. Use separate names for different equipment or variations. The heaviest set uses reps to break ties. The bars compare up to eight completed sessions. Exercises without positive loads use reps. Volume is reps times entered kg, with no multiplier for sides or equipment and no estimate of body weight. Keep your load convention consistent. Timed intervals do not count as sets.
+
+Workout history shows completed and partial sessions. Undoing the final set reopens the current workout and removes its completed entry until you finish again. History and goals stay in the controller browser and are excluded from the display sync payload. The ongoing set log is still synced.
+Export history & targets downloads a private JSON backup. Save a backup before moving files or changing devices, URLs or browser profiles. Merge a backup adds missing sessions and targets without overwriting existing IDs or targets. It excludes the active unfinished workout, edited templates, and videos. The app cannot recover earlier workouts that were already cleared in previous versions.
+
+Optional developer checks: run node tests/check.cjs from the extracted folder. These checks simulate the browser and media devices.
