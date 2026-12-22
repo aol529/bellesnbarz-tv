@@ -138,6 +138,7 @@ except Exception:pass
 print('Phone:   '+phone_link,
  '\nDesktop: '+desktop_link,
  '\nBar:     '+bar_link,
+ '\nCamera:  https://aol529.github.io/bellesnbarz-tv/cam.html  (phone camera: Browser Source 1920 x 1080, scan its QR once)',
  '\nOBS:     add a Browser Source with the Desktop link, width 1920, height 1080,'
  '\n         or the Bar link (a slim strip), width 1920, height 160.',
  '\nThese links stay the same next time (python3 serve.py --new-link changes them).',

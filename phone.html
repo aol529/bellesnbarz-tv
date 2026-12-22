@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101315"><meta name="referrer" content="no-referrer"><title>Belle’s n’ Barz TV · Phone camera</title>
+<!-- Opened on the phone from the QR code on cam.html. Sends this phone's camera to the computer
+     (video only, no sound). The pairing is kept on this phone, so reopening the page reconnects. -->
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f6f6ee;background:#101315;font:16px/1.45 system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:520px;margin:auto;padding:max(18px,env(safe-area-inset-top)) 15px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}header b{font-size:19px}header b span{color:#ceff57}
+section{background:#1b2124;border:1px solid #ffffff24;border-radius:18px;margin:14px 0;padding:15px;text-align:center}
+.row{display:flex;gap:8px;margin-top:10px}
+button{font:15px system-ui;color:#f6f6ee;background:#262b31;border:1px solid #ffffff2e;border-radius:12px;padding:12px 10px;min-height:48px;cursor:pointer;flex:1}
+button.primary{background:#ceff57;color:#101315;border:0;font-weight:700}button:disabled{opacity:.45}
+video{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;object-fit:cover}
+#note{text-align:center}.small{font-size:13px;color:#9aa3a8}
+</style>
+<main><header><b><span>Belle’s n’ Barz</span> TV</b><button id="leave" hidden style="flex:0 0 auto">Disconnect</button></header>
+<p id="note" role="status">Connecting to your computer…</p>
+<section id="cam" hidden>
+<video id="self" autoplay muted playsinline></video>
+<p id="camNote" class="small" role="status">Your camera goes straight to the computer, encrypted. Video only, no sound.</p>
+<div class="row"><button id="share" class="primary">Share camera</button><button id="flip" hidden>Use front camera</button></div>
+<div class="row"><button id="hd">Quality: 720p</button></div></section>
+<p class="small">Turn the phone sideways for a 16:9 picture. Keep this page open and on screen while you film; the screen stays on by itself. Plug the phone in for long sessions.</p>
+</main>
+<script src="link.js"></script>
+<script>
+const $=id=>document.getElementById(id),text=(id,v)=>$(id).textContent=v,KEY='bnbtv-phone'
+const params=new URLSearchParams(location.hash.slice(1))
+// Keep the pairing on this phone (reopening the page reconnects), and take it out of the address bar.
+if(params.get('r')&&params.get('s')){localStorage.setItem(KEY,JSON.stringify({room:params.get('r'),secret:params.get('s')}));history.replaceState(null,'',location.pathname)}
+const saved=JSON.parse(localStorage.getItem(KEY)||'null')
+let link=null,peer=null,stream=null,facing='environment',sender=null,hd=false,wake=null
+async function awake(on){try{if(on&&!wake&&navigator.wakeLock){wake=await navigator.wakeLock.request('screen');wake.onrelease=()=>{wake=null}}if(!on&&wake){wake.release();wake=null}}catch{}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&stream)awake(true)})
+async function startCamera(){
+ if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){text('camNote','Open this page from the QR code (https) in Chrome or Safari.');return false}
+ // Many phones open only one camera at a time: close the old one before opening the next.
+ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+ try{
+  const size=hd?{width:{ideal:1920},height:{ideal:1080}}:{width:{ideal:1280},height:{ideal:720}}
+  const next=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},...size,frameRate:{ideal:30}},audio:false})
+  const track=next.getVideoTracks()[0];track.contentHint='motion'
+  if(sender)await sender.replaceTrack(track);else sender=peer.pc.addTrack(track,next)
+  stream=next;$('self').srcObject=stream;$('self').style.transform=facing==='user'?'scaleX(-1)':''
+  text('share','Stop camera');$('flip').hidden=false;text('flip',facing==='user'?'Use rear camera':'Use front camera')
+  const s=track.getSettings();text('camNote','On the computer now'+(s.width?' · '+s.width+'×'+s.height:'')+'.');awake(true);return true
+ }catch(e){if(!stream){text('share','Share camera');$('flip').hidden=true}text('camNote',e.name==='NotAllowedError'?'Camera blocked. Allow the camera for this site in the browser settings.':e.name==='NotReadableError'?'The camera is busy. Close other camera apps (including Belle’s n’ Barz TV) and try again.':'No camera available.');return false}
+}
+function stopCamera(){
+ if(stream)stream.getTracks().forEach(t=>t.stop());stream=null
+ if(sender&&peer)try{peer.pc.removeTrack(sender)}catch{}sender=null
+ $('self').srcObject=null;text('share','Share camera');$('flip').hidden=true;text('camNote','Camera off.');awake(false)
+}
+$('share').onclick=()=>stream?stopCamera():startCamera()
+$('flip').onclick=async()=>{let was=facing;facing=facing==='user'?'environment':'user'
+ if(!await startCamera()){facing=was;if(await startCamera())text('camNote','That camera could not open; still using the '+(was==='user'?'front':'rear')+' one.')}}
+$('hd').onclick=()=>{hd=!hd;text('hd','Quality: '+(hd?'1080p (needs strong Wi-Fi)':'720p'));if(stream)startCamera()}
+$('leave').onclick=()=>{if(!confirm('Disconnect this phone? You will need to scan the QR code again.'))return;stopCamera();link?.close();localStorage.removeItem(KEY);link=null;$('cam').hidden=true;$('leave').hidden=true;text('note','Disconnected. Scan the QR code on the computer to connect again.')}
+async function connect(){
+ if(!saved){text('note','Scan the QR code on the computer: open cam.html (Studio › Phone camera page).');return}
+ if(!window.RTCPeerConnection){text('note','This browser cannot connect. Try Chrome, Safari, Firefox or Edge.');return}
+ link=await BnbLink.join({room:saved.room,secret:saved.secret,role:'phone',onState:s=>{if(s==='offline'&&!(peer&&peer.open))text('note','Reconnecting…');if(s==='replaced'){stopCamera();peer?.close();text('note','This page was opened again somewhere else (another tab or phone), so it stepped aside. Close this tab.')}}})
+ $('leave').hidden=false
+ link.onPeer(p=>{
+  peer=p;sender=null
+  if(stream)startCamera()   // reconnected: send the camera again
+  p.on('state',s=>{
+   if(s==='connected'){$('cam').hidden=false;text('note','Connected to the computer.')}
+   else if(s==='rejected')text('note','This QR code is not from your computer. Scan it again.')
+   else if(s==='closed')text('note','Lost the computer. Waiting for it…')
+  })
+ })
+ setTimeout(()=>{if(!(peer&&peer.open))text('note','Waiting for the computer… Keep the phone camera page open there (in OBS or a browser).')},6000)
+}
+connect()
+</script></html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Belle’s n’ Barz TV · Phone camera</title>
+<!-- The phone's camera, full frame, for OBS. Add as a Browser Source (1920 × 1080) under the bar.
+     The first time it shows a QR code to pair a phone; after that only the camera, nothing else on screen.
+     cam.html#fit shows the whole picture (no crop); cam.html#pair shows a new QR code. -->
+<style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;font:18px system-ui,sans-serif;color:#f6f6ee}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.fit video{object-fit:contain}
+#pair{position:fixed;inset:0;display:grid;place-items:center;background:#101315}
+#pair>div{display:grid;grid-template-columns:auto 1fr;gap:5vmin;align-items:center;max-width:92vw}
+#qr{width:min(42vmin,420px);aspect-ratio:1;background:#fff;border-radius:14px;padding:10px;box-sizing:border-box}
+h1{font-size:min(5vmin,44px);margin:0 0 2vmin;color:#ceff57}
+ol{margin:0;padding-left:1.2em;font-size:min(3vmin,24px);line-height:1.5}
+.small{font-size:min(2.2vmin,17px);color:#9aa3a8;margin-top:2vmin}
+#tools{position:fixed;right:12px;bottom:12px;display:flex;gap:8px;align-items:center;opacity:0;transition:opacity .3s;font-size:14px;background:#101315e0;padding:8px 10px;border-radius:12px}
+#tools.show{opacity:1}
+button{font:14px system-ui;color:#f6f6ee;background:#262b31;border:1px solid #ffffff2e;border-radius:10px;padding:8px 12px;cursor:pointer}
+</style>
+<body>
+<video id="feed" muted autoplay playsinline hidden></video>
+<div id="pair" hidden><div><img id="qr" alt="QR code to pair a phone">
+<div><h1>Phone camera</h1><ol><li>Scan this code with the phone you want to film with.</li><li>Open the link in Chrome (Android) or Safari (iPhone).</li><li>Tap <b>Share camera</b> and turn the phone sideways.</li></ol>
+<p class="small">The video goes straight from the phone to this computer, encrypted. This code is shown only until a phone pairs, so it never appears on stream after setup. <span id="status1"></span></p></div></div></div>
+<div id="tools"><span id="status" role="status"></span><button id="fitBtn"></button><button id="newBtn">New QR code</button></div>
+<script src="qrcode.js"></script><script src="link.js"></script>
+<script>
+const $=id=>document.getElementById(id),KEY='bnbtv-cam'
+const PHONE=location.protocol==='https:'?new URL('phone.html',location.href).href:'https://aol529.github.io/bellesnbarz-tv/phone.html'
+let session=null,peers={},paired=false
+const say=t=>{$('status').textContent=t;$('status1').textContent=t}
+function fitMode(){document.body.classList.toggle('fit',location.hash==='#fit');$('fitBtn').textContent=location.hash==='#fit'?'Fill the frame':'Show the whole picture'}
+fitMode();addEventListener('hashchange',()=>{if(location.hash==='#pair')start(BnbLink.newPairing(),true);fitMode()})
+$('fitBtn').onclick=()=>{location.hash=location.hash==='#fit'?'':'#fit'}
+$('newBtn').onclick=()=>{if(confirm('Pair a new phone? The old phone link stops working.'))start(BnbLink.newPairing(),true)}
+// Tools appear when the mouse moves (OBS: right-click the source › Interact), then hide again.
+let hide;addEventListener('pointermove',()=>{$('tools').classList.add('show');clearTimeout(hide);hide=setTimeout(()=>$('tools').classList.remove('show'),3000)})
+function show(track){$('feed').srcObject=new MediaStream([track]);$('feed').hidden=false;$('feed').play().catch(()=>{});$('pair').hidden=true;say('Phone camera on')
+ track.addEventListener('ended',clear);track.addEventListener('mute',()=>setTimeout(()=>{if(track.muted)clear()},1500))}
+function clear(){$('feed').srcObject=null;$('feed').hidden=true;say(paired?'Waiting for the phone camera':'')}
+function drawQR(p){const u=PHONE+'#r='+p.room+'&s='+p.secret;$('qr').src='data:image/svg+xml,'+encodeURIComponent(makeQR(u))}
+async function start(p,fresh){
+ if(session)session.close();session=null;peers={};clear()
+ if(fresh){p.paired=false;history.replaceState(null,'',location.pathname)}
+ paired=!!p.paired;localStorage.setItem(KEY,JSON.stringify(p))
+ drawQR(p);$('pair').hidden=paired;say(paired?'Waiting for the phone camera':'Waiting for a phone…')
+ if(!window.RTCPeerConnection){say('This browser cannot receive video. Use OBS 28+ or Chrome.');return}
+ session=await BnbLink.host({room:p.room,secret:p.secret,
+  onState:s=>{if(s==='offline')say('Offline. Reconnecting…');else if(s==='phone-left')clear()},
+  onPeer:(role,peer)=>{if(role!=='phone')return;peers[role]=peer
+   peer.on('state',s=>{
+    if(s==='connected'){paired=true;p.paired=true;localStorage.setItem(KEY,JSON.stringify(p));$('pair').hidden=true;say('Phone connected. Tap Share camera on the phone.')}
+    if(s==='closed')clear()
+    if(s==='rejected')say('A device with the wrong code was refused.')})
+   peer.on('track',e=>{if(e.track.kind==='video')show(e.track)})}})
+}
+const saved=JSON.parse(localStorage.getItem(KEY)||'null')
+if(location.hash==='#pair'||!saved?.room)start(BnbLink.newPairing(),true);else start(saved,false)
+</script></body></html>

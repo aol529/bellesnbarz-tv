@@ -145,3 +145,8 @@ await restored("$('importLog').onchange({target:{files:[{text:async()=>'{}'}]}})
 assert(restored("$('importNote').textContent.includes('valid')"))
 console.log('history, partial sessions, goals, undo and merge passed')
 })().catch(e=>{console.error(e);process.exitCode=1})
+// Phone camera pages: the link and both inline scripts must at least parse.
+for(const f of ['link.js','qrcode.js'])new vm.Script(fs.readFileSync(f,'utf8'),{filename:f})
+for(const f of ['cam.html','phone.html']){const html=fs.readFileSync(f,'utf8');const code=html.split(/<script>/)[1].split('</script>')[0];new vm.Script(code,{filename:f})}
+assert(fs.readFileSync('link.js','utf8').includes("'bnbtv-link/1:'"))
+console.log('phone camera pages parse')

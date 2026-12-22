@@ -65,7 +65,7 @@ section{border:1px solid #3e4548;background:linear-gradient(115deg,#22292c,#181c
 #deck.floating{position:fixed;z-index:2;right:10px;bottom:10px;max-width:min(580px,95vw);max-height:85dvh;overflow:auto}
 #mic{display:inline;width:auto;accent-color:var(--lime)}
 #deck label{min-width:125px}
-#duration,#record{color:#ff9186}button:disabled{opacity:.48;cursor:default}
+#duration,#record{color:#ff9186}button:disabled{opacity:.48;cursor:default}a.btn{display:inline-block;text-decoration:none;color:inherit;background:#262b31;border:1px solid #ffffff2e;border-radius:10px;padding:8px 12px}
 #clips a{display:block;padding:10px;color:var(--lime)}
 #deck:not(.floating) #studioTab{display:none}
 #mediaStatus{font-size:14px;color:#c1cbd0}
@@ -114,6 +114,7 @@ meter::-webkit-meter-optimum-value{background:var(--lime)}
 <div class=row><label>Accent <select id=color><option value="#ceff57">Lime</option><option value="#ffad67">Amber</option><option value="#69dcff">Ice</option><option value="#ff94b6">Rose</option></select></label>
 <button id=loadToggle>Show last load</button></div>
 <p id=studioHelp>Preview updates live. Double-click the broadcast window for fullscreen.</p>
+<p id=camLine><a id=openCam class=btn href="https://aol529.github.io/bellesnbarz-tv/cam.html" target=_blank rel=noopener>Phone camera ↗</a> <small>Your phone as the camera, no app or cable: open this page on the computer (or add it in OBS), scan its QR code with the phone and tap Share camera.</small></p>
 <p><button id=openBar>Open bar ↗</button> <small>A slim strip for OBS: exercise, next up and timer. Over Wi-Fi use the Bar link from serve.py (Browser Source, 1920 × 160).</small></p></details>
 <small id=tip>Broadcast opens in a second window. Double-click the display for fullscreen.</small>
 <details id=remoteGuide><summary>Phone remote & OBS setup</summary>
@@ -125,6 +126,7 @@ meter::-webkit-meter-optimum-value{background:var(--lime)}
 <li><b>Start the remote.</b> Open a terminal in that folder and run <code>python3 serve.py</code> (Windows: <code>py serve.py</code>). Keep the window open while you train.</li>
 <li><b>Connect the phone.</b> Scan the QR code in the terminal with the phone camera and open it in the browser (Chrome on Android, Safari on iPhone). Bookmark it or add it to the Home screen: the link stays the same each time. If the computer's Wi-Fi address changes, scan again. If the phone can't connect, the terminal explains what to check after 20 seconds, and offers to open the firewall on Linux.</li>
 <li><b>Graphics in OBS.</b> Sources › + › Browser. URL: the Desktop link from the terminal. Width 1920, height 1080. For a slim strip instead, use the Bar link with width 1920, height 160, and drag it to the top or bottom of the camera. Or open the Desktop link in a browser window and add it with Window Capture.</li>
+<li><b>Phone camera in OBS.</b> Sources › + › Browser. URL: https://aol529.github.io/bellesnbarz-tv/cam.html, width 1920, height 1080, and put it under the graphics or the bar. The first time it shows a QR code: scan it with the phone, open the link in Chrome or Safari and tap Share camera. After that the page shows only the camera; the phone reconnects when you reopen its page. Right-click the source › Interact for “New QR code” or “Show the whole picture”.</li>
 <li><b>Camera in OBS.</b> Sources › + › Video Capture Device for a webcam. Drag it to a corner over the graphics, or below them for a full-screen camera. <b>Using the phone as the camera?</b> First tap Studio › Close camera (or close the app): a phone lets only one app use its camera, so OBS shows nothing while this app holds it.</li>
 <li><b>Go live.</b> OBS Settings › Stream › YouTube, then Connect account (or paste the stream key from YouTube Studio › Create › Go live). Video: 1920×1080 or 1280×720, 30 fps. Press Start Streaming, then run the workout from the phone.</li>
 </ol>
@@ -393,6 +395,7 @@ else if(lan){async function poll(){try{let r=await fetch(url,{cache:'no-store'})
 $('color').onchange=e=>{s.color=e.target.value;commit(true)}
 $('loadToggle').onclick=()=>{s.show=!s.show;commit(true)}
 $('appNote').hidden=location.host!=='appassets.androidplatform.net'
+$('camLine').hidden=location.host==='appassets.androidplatform.net'   // the camera page is for the computer, not the app
 days.forEach((d,i)=>$('day').add(new Option(d,i)))
 $('openTV').onclick=()=>win=open(location.href.split('#')[0]+'#display','bnbStage')
 onmessage=e=>{if(e.data==='ready'&&e.source&&(e.source===win||e.source===barWin))e.source.postMessage(JSON.stringify(s),'*')}

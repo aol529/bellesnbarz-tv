@@ -27,11 +27,11 @@ jobs:
           node-version: 22
       - name: Test
         run: node tests/check.cjs
-      # Only the page and the font licence are published; android/, tests/ and serve.py are not.
+      # Only the pages, the phone-camera link + QR scripts and the licences are published; android/, tests/ and serve.py are not.
       - name: Build site
         run: |
           mkdir -p _site/fonts
-          cp index.html _site/
+          cp index.html cam.html phone.html link.js qrcode.js qrcode-LICENSE.txt _site/
           cp fonts/OFL.txt _site/fonts/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
