@@ -49,6 +49,16 @@ section{border:1px solid #3e4548;background:linear-gradient(115deg,#22292c,#181c
 .bar .solo .bottom{display:none}.bar .solo #exercise{font-size:3.3cqw!important}
 .bar .timer{order:3;flex:none;width:17cqw;align-self:stretch;display:grid;align-content:center}
 .bar #time{font-size:4.3cqw!important;line-height:1}.bar #time.idle{color:#ffffff55}
+#beat{margin-top:1.2cqw;font:600 1.75cqw system-ui;color:var(--lime)}#beat:empty{display:none}.bar #beat{display:none}
+#best{position:absolute;left:50%;top:16%;translate:-50% 0;z-index:3;display:flex;gap:1.4cqw;align-items:center;padding:.8cqw 2.4cqw;border-radius:.7cqw;background:var(--lime);color:#101315;font:700 2.3cqw Oswald,sans-serif;text-transform:uppercase;white-space:nowrap;box-shadow:0 1cqw 3cqw #000a;animation:pop .35s}
+#best b{font:inherit;padding-right:1.4cqw;border-right:2px solid #10131555}#best[hidden]{display:none}
+@keyframes pop{from{scale:.6;opacity:0}}
+.sum{position:absolute;inset:15% 4% 24%;z-index:2;display:grid;align-content:center;gap:2cqw;padding:0 3cqw;border:1px solid #ffffff1f;border-top:.35cqw solid var(--lime);border-radius:1.2cqw;background:radial-gradient(ellipse at 50% 30%,#262c30,#14181b 80%);box-shadow:0 1.5cqw 4cqw #0009}
+.sum h2{margin:0;font-size:4.6cqw;color:var(--lime)}.sum .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5cqw}
+.sum .stats div{display:grid;gap:.4cqw;padding:1.4cqw 1.6cqw;border:1px solid #ffffff2a;border-radius:1cqw;background:#ffffff08}
+.sum b{font:700 4.4cqw/1 Oswald,sans-serif}.sum small{font:bold 1.4cqw system-ui;letter-spacing:.1em;text-transform:uppercase;color:#c8ced2}
+.sum p{margin:0;font:600 2cqw system-ui;color:#d0d7da}.sum p:empty{display:none}
+.bar .sum{display:none}.bar .summary #following{color:#fff;font-size:1.3cqw;white-space:normal;line-height:1.25}.bar .summary #total{display:none}.bar .summary .bottom{flex:1.6}.bar #best{top:50%;left:auto;right:19cqw;translate:0 -50%;font-size:1.7cqw;padding:.6cqw 1.6cqw}
 #sesh,#cur{display:none}.bar #sesh{display:block;margin-top:.2cqw;color:#9aa3a8}
 .bar .track{top:0;bottom:auto;left:0;right:0;height:.55cqw;background:#ffffff30;-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(100% / var(--n) - .2cqw),transparent 0 calc(100% / var(--n)));mask:repeating-linear-gradient(90deg,#000 0 calc(100% / var(--n) - .2cqw),transparent 0 calc(100% / var(--n)))}
 .bar #cur{display:block;position:absolute;top:0;height:100%;background:#ffffffb8;animation:glow 1.6s ease-in-out infinite alternate}
@@ -102,6 +112,7 @@ meter::-webkit-meter-optimum-value{background:var(--lime)}
 }
 #dimensions{margin-top:14px;display:grid;gap:9px;background:#111518;padding:14px;border-radius:12px}
 #dimensions select{margin-top:6px;width:100%}
+#extras{margin:14px 0 0;padding:10px 14px 12px;border:1px solid #343c40;border-radius:12px}#extras label{text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;color:#dfe5e8}#extras legend{padding:0 6px;font-size:12px;color:#bcc7ce}
 #obsSize{font:600 15px system-ui;color:var(--lime)}
 #clipSize{font-size:13px;color:#bcc7ce}
 #mix:not([hidden]){display:block;scroll-margin-bottom:96px}
@@ -175,6 +186,10 @@ meter::-webkit-meter-optimum-value{background:var(--lime)}
 <strong id=obsSize></strong><span id=clipSize></span></div><div id=preview></div>
 <div class=row><label>Accent <select id=color><option value="#ceff57">Lime</option><option value="#ffad67">Amber</option><option value="#69dcff">Ice</option><option value="#ff94b6">Rose</option></select></label>
 <button id=loadToggle>Show last load</button></div>
+<fieldset id=extras><legend>On stream · your numbers, off until you switch them on</legend>
+<label class=snd><input type=checkbox id=xBeat> To beat: last time and goal under the exercise</label>
+<label class=snd><input type=checkbox id=xBest> New best banner when a set beats your best</label>
+<label class=snd><input type=checkbox id=xCard> End-of-workout summary card</label></fieldset>
 <p id=studioHelp>Preview updates live. Double-click the broadcast window for fullscreen.</p>
 <p id=camLine><a id=openCam class=btn href="https://aol529.github.io/bellesnbarz-tv/cam.html" target=_blank rel=noopener>Phone camera ↗</a> <small>Your phone as the camera, no app or cable: open this page on the computer (or add it in OBS), scan its QR code with the phone and tap Share camera.</small></p>
 <p><button id=openBar>Open bar ↗</button> <small>A slim strip for OBS: exercise, next up and timer. Over Wi-Fi use the Bar link from serve.py (Browser Source, 1920 × 160).</small></p></details>
@@ -285,7 +300,9 @@ function compact(c,layout){
  let size=plain?(v?82:61):v?50:47
  lines.forEach((line,i)=>label(line,36,y+size*(i+1)+10,size,620))
  let base=y+lines.length*size+53
- label(read('target'),36,base,26,615,'#d2dbe1','sans-serif')
+ let beat=read('beat')
+ label(read('target')+(!v&&beat?'  ·  '+beat:''),36,base,26,615,'#d2dbe1','sans-serif')
+ if(v&&beat)label(beat,36,base+42,24,615,c,'sans-serif')
  let ty=plain?(v?858:503):v?1066:584
  if(plain){
   label(read('timerLabel').toUpperCase(),36,ty-(v?204:124),23,600,c,'sans-serif')
@@ -306,6 +323,7 @@ function compact(c,layout){
   if(s.h.length<q.length)box(36+step*s.h.length,foot+60,step,8,'#f4f6f1')
   for(let j=1;j<q.length;j++)box(36+step*j-1,foot+60,2,8,'#101417')
  }
+ overlays(720,H,c)
  ctx.restore()
 }
 
@@ -407,15 +425,16 @@ if(!x)sub=s.stopped?i+' of '+q.length+' sets logged':'All sets logged';if(s.paus
 let clock=fmt(left||elapsed),count=i+' / '+q.length+' sets'
 let accent=s.color||'#ceff57'
 document.body.style.setProperty('--lime',accent)
-let key=JSON.stringify([phase,name,sub,count,s.d,x?.r,s.show,s.h.at(-1),accent,!!s.start])
+let key=JSON.stringify([phase,name,sub,count,s.d,x?.r,s.show,s.h.at(-1),accent,!!s.start,s.ext?.beat,s.ext?.best?.text,s.ext?.card])
 if(key!==last){
 last=key
 let solo=x&&!interval&&new Set(q.filter(v=>v.b===x.b).map(v=>v.n)).size===1   // straight set: one exercise in this block
-$('stage').innerHTML=`<div class="frame${solo?' solo':''}${left&&!interval?' resting':''}">
+$('stage').innerHTML=`<div class="frame${solo?' solo':''}${left&&!interval?' resting':''}${s.finish&&!s.stopped&&s.ext?.card?' summary':''}">
 <div class="top"><b class="brand"><svg viewBox="0 0 84 48" aria-hidden="true"><path fill="currentColor" d="M0 21h84v6H0zM6 10h6v28H6zM72 10h6v28h-6zM15 4h8v40h-8zM61 4h8v40h-8z"/><path stroke="#101315" stroke-width="3" fill="currentColor" d="M32 2h32L51 46H19z"/><path fill="#101315" fill-rule="evenodd" d="M36 9h12q13 0 5 14 5 4-1 12-3 4-9 4H27zm5 6-2 6h6q6-6 1-6zm-4 11-2 7h7q7-7 2-7z"/></svg> Belle’s n’ Barz TV</b><span id="title"></span></div>
-<div class="hero"><div><div id="mode"></div><h1 id="exercise"></h1><div id="target"></div></div>
+<div class="hero"><div><div id="mode"></div><h1 id="exercise"></h1><div id="target"></div><div id="beat"></div></div>
 <div class="timer"><div class="caption" id="timerLabel"></div><div id="time"></div><div class="caption" id="sesh"></div></div></div>
 <div class="bottom"><span class="cue" id="cue"></span><div id="following"></div><span id="total"></span></div>
+<div id="best" hidden><b>New best</b><span id="bestText"></span></div>${s.finish&&s.ext?.card?`<div class="sum"><h2>Workout complete</h2><div class="stats"><div><b id="sumTime"></b><small>Time</small></div><div><b>${s.ext.card.sets}</b><small>Sets</small></div><div><b>${s.ext.card.vol?num(s.ext.card.vol)+' kg':num(s.ext.card.reps)}</b><small>${s.ext.card.vol?'Volume':'Reps'}</small></div><div><b>${s.ext.card.bests}</b><small>New ${s.ext.card.bests===1?'best':'bests'}</small></div></div><p id="sumDelta"></p></div>`:''}
 <div class="track"${q.length<=60?` style="--n:${q.length}"`:''}><div id="fill"></div><div id="cur"></div></div></div>`
 $('title').textContent=days[s.d]
 $('mode').textContent=phase
@@ -430,8 +449,15 @@ $('following').textContent=interval?x.n:left?q[i-1]?.n:!x?days[s.d].split(' · '
 $('total').textContent=count
 $('fill').style.width=(100*i/q.length)+'%'
 $('cur').hidden=!x;$('cur').style.left=(100*i/q.length)+'%';$('cur').style.width=(100/q.length)+'%'
+$('beat').textContent=s.ext?.beat&&!interval?s.ext.beat:''
+if(bar&&$('beat').textContent)$('target').textContent+='  ·  '+$('beat').textContent
+if(s.ext?.best)$('bestText').textContent=s.ext.best.text
+if(s.ext?.card){$('sumDelta').textContent=s.ext.card.delta
+ if(bar){$('cue').textContent='Summary';$('following').textContent=[s.ext.card.sets+' sets',s.ext.card.vol?num(s.ext.card.vol)+' kg':s.ext.card.reps+' reps',s.ext.card.bests+' new '+(s.ext.card.bests===1?'best':'bests'),s.ext.card.delta].filter(Boolean).join('  ·  ')}}
 if(!tv){$('color').value=accent;$('loadToggle').textContent=s.show?'Hide last load':'Show last load'}
 }
+$('best').hidden=!(s.ext?.best&&Date.now()+(s.skew||0)-s.ext.best.at<7000)
+if($('sumTime'))$('sumTime').textContent=fmt(elapsed)
 $('time').textContent=clock
 $('time').style.fontSize=clock.length>5?'8cqw':'11cqw'
 if(bar){   // bar: the big clock is the rest timer only; the session is the strip on top + a small time
@@ -772,9 +798,43 @@ if(!tv){
  }
 }
 
-function commit(visual=false){if(visual)render();else {refresh();archive();dashboard()}let data=JSON.stringify(s);try{localStorage.setItem('bnbPilot',data)}catch{$('warning').textContent='Session storage unavailable. Export history before leaving.'}for(let w of [win,barWin])if(w&&!w.closed)w.postMessage(data,'*')
+// Stream extras: the controller sends the display only these few lines, never the journal.
+const bestOf=(a,b)=>(b.kg??0)>(a.kg??0)||((b.kg??0)===(a.kg??0)&&b.r>a.r)?b:a
+const beats=(a,b)=>bestOf(b,a)===a&&a!==b&&((a.kg??0)!==(b.kg??0)||a.r!==b.r)
+function extras(){
+ let f=s.xs||{},e={}
+ if(tv||!(f.beat||f.best||f.card)||!s.plans)return e
+ queue()
+ let i=s.h.length,x=s.stopped?undefined:q[i],same=n=>t=>keyName(t.n)===keyName(n)
+ let done=journal.sessions.filter(a=>a.complete&&a.id!==s.sid)
+ let logged=s.h.map((h,j)=>({n:q[j].n,b:q[j].b,j:q[j].j,r:h.r,kg:h.kg===''||h.kg==null?null:Number(h.kg)}))
+ if(f.beat&&x&&!s.int){
+  let prev=done.find(a=>a.sets.some(same(x.n))),sets=prev?.sets.filter(same(x.n))
+  let m=sets&&(sets.find(t=>t.j===x.j&&t.b===x.b)||sets.find(t=>t.j===x.j)),g=goalFor(x.n),bits=[]
+  if(m)bits.push('Last time '+result(m));if(g)bits.push('Goal '+result(g))
+  if(bits.length)e.beat=bits.join('  ·  ')
+ }
+ if(f.best&&i&&!s.stopped){
+  let t=logged[i-1],before=[...done.flatMap(a=>a.sets.filter(same(t.n))),...logged.slice(0,i-1).filter(same(t.n))]
+  if(done.some(a=>a.sets.some(same(t.n)))&&before.length&&beats(t,before.reduce(bestOf)))
+   e.best={text:t.n+' · '+result(t),i,at:s.ext?.best?.i===i&&s.ext.best.n===t.n?s.ext.best.at:Date.now(),n:t.n}
+ }
+ if(f.card&&s.finish&&!s.stopped&&logged.length){
+  let vol=volume(logged),reps=logged.reduce((a,t)=>a+t.r,0),bests=0
+  for(let n of new Set(logged.map(t=>keyName(t.n)))){
+   let hist=done.flatMap(a=>a.sets.filter(t=>keyName(t.n)===n)),mine=logged.filter(t=>keyName(t.n)===n)
+   if(hist.length&&beats(mine.reduce(bestOf),hist.reduce(bestOf)))bests++
+  }
+  let last=done.find(a=>a.d===s.d),delta=''
+  if(last){let a=volume(last.sets),d=vol&&a?vol-a:reps-last.sets.reduce((z,t)=>z+t.r,0),u=vol&&a?' kg':' reps'
+   delta=(d>0?'+':d<0?'−':'±')+num(Math.abs(d))+u+' vs last '+days[s.d].split(' · ')[0]}
+  e.card={sets:logged.length,reps,vol,bests,delta}
+ }
+ return e
+}
+function commit(visual=false){if(!tv)s.ext=extras();if(visual)render();else {refresh();archive();dashboard()}let data=JSON.stringify(s);try{localStorage.setItem('bnbPilot',data)}catch{$('warning').textContent='Session storage unavailable. Export history before leaving.'}for(let w of [win,barWin])if(w&&!w.closed)w.postMessage(data,'*')
 if(lan)pending=pending.then(async()=>{let r=await fetch(url,{method:'POST',body:JSON.stringify([JSON.parse(data),Date.now()])});if(!r.ok)throw Error();$('status').textContent='Display sync active'}).catch(()=>$('status').textContent='Sync failed. Check connection.')}
-function restart(d=s.d,plan,round){if(s.start&&!s.finish&&!confirm('Leave this workout? Logged sets will be saved as a partial session.'))return refresh();if(s.h.length&&!archive(true))return refresh();let plans=s.plans.slice(),roundOnly={...s.roundOnly};if(plan){plans[d]=plan;if(round!=null)roundOnly[d]=round}s={...fresh(d),plans,roundOnly,r:s.r,color:s.color,show:s.show,shape:s.shape};commit()}
+function restart(d=s.d,plan,round){if(s.start&&!s.finish&&!confirm('Leave this workout? Logged sets will be saved as a partial session.'))return refresh();if(s.h.length&&!archive(true))return refresh();let plans=s.plans.slice(),roundOnly={...s.roundOnly};if(plan){plans[d]=plan;if(round!=null)roundOnly[d]=round}s={...fresh(d),plans,roundOnly,r:s.r,color:s.color,show:s.show,shape:s.shape,xs:s.xs};commit()}
 if(tv){document.body.className=location.hash==='#bar'?'tv bar':'tv';document.ondblclick=e=>{if(!e.target.closest('#deck'))document.documentElement.requestFullscreen()}
 onmessage=e=>{if(e.source===opener&&opener){s=JSON.parse(e.data);refresh()}}
 if(opener)opener.postMessage('ready','*')
@@ -782,6 +842,7 @@ else if(lan){async function poll(){try{let r=await fetch(url,{cache:'no-store'})
 }else{
 $('color').onchange=e=>{s.color=e.target.value;commit(true)}
 $('loadToggle').onclick=()=>{s.show=!s.show;commit(true)}
+for(let [id,k] of [['xBeat','beat'],['xBest','best'],['xCard','card']]){$(id).checked=!!s.xs?.[k];$(id).onchange=e=>{s.xs={...s.xs,[k]:e.target.checked};commit(true)}}
 $('appNote').hidden=location.host!=='appassets.androidplatform.net'
 $('camLine').hidden=location.host==='appassets.androidplatform.net'   // the camera page is for the computer, not the app
 days.forEach((d,i)=>$('day').add(new Option(d,i)))
@@ -866,6 +927,29 @@ function picture(x,y,w,h){
  let a=video.videoWidth,b=video.videoHeight,scale=Math.max(w/a,h/b)
  ctx.drawImage(video,(a-w/scale)/2,(b-h/scale)/2,w/scale,h/scale,x,y,w,h)
 }
+// New best banner and summary card on recorded clips, read from the preview stage like the rest.
+function overlays(W,H,c){
+ const e=s?.ext||{},card=s?.finish&&!s.stopped?e.card:null
+ if(card){
+  let v=H>W,pad=W*.05,top=H*(v?.2:.15),h=H*(v?.56:.6)
+  box(pad*.6,top,W-pad*1.2,h,'#15191c');box(pad*.6,top,W-pad*1.2,4,c)
+  label('WORKOUT COMPLETE',pad,top+W*.085,W*.06,W-pad*2,c)
+  let cells=[[$('sumTime').textContent,'Time'],[card.sets,'Sets'],card.vol?[num(card.vol)+' kg','Volume']:[num(card.reps),'Reps'],[card.bests,card.bests===1?'New best':'New bests']]
+  let cols=v?2:4,cw=(W-pad*2)/cols,ch=W*(v?.2:.12)
+  cells.forEach(([val,name],j)=>{let cx=pad+(j%cols)*cw,cy=top+W*.13+Math.floor(j/cols)*(ch+W*.02)
+   box(cx,cy,cw-W*.02,ch,'#ffffff10')
+   label(val,cx+W*.02,cy+ch*.55,W*(v?.075:.045),cw-W*.05)
+   label(name.toUpperCase(),cx+W*.02,cy+ch*.85,W*(v?.028:.016),cw-W*.05,'#c8ced2','sans-serif')})
+  let dl=card.delta
+  if(dl)label(dl,pad,top+h-W*.035,W*(v?.035:.022),W-pad*2,'#d0d7da','sans-serif')
+ }
+ if(e.best&&Date.now()+(s.skew||0)-e.best.at<7000){
+  let t='NEW BEST  ·  '+e.best.text.toUpperCase(),size=W*(H>W?.042:.024)
+  ctx.font='700 '+size+'px Oswald, sans-serif'
+  let w=Math.min(W*.9,ctx.measureText(t).width+size*1.6),bx=(W-w)/2,by=H*(H>W?.095:.135)
+  box(bx,by,w,size*1.8,c);label(t,bx+size*.8,by+size*1.25,size,w-size*1.6,'#101315')
+ }
+}
 function draw(){
  const c=s?.color||'#ceff57',layout=camera?$('layout').value:'stats'
  const full=layout==='wide',split=layout==='side',pip=layout==='inset'
@@ -894,7 +978,9 @@ function draw(){
  }
  let size=full?59:split?59:pip?67:85
  lines.forEach((t,j)=>label(t,x,y+size*(j+1)+8,size,max))
- label(read('target'),x,full?650:split?349:425,29,max,'#d4dadd','sans-serif')
+ let beat=read('beat')
+ label(read('target')+(full&&beat?'  ·  '+beat:''),x,full?650:split?349:425,29,max,'#d4dadd','sans-serif')
+ if(beat&&!full)label(beat,x,split?384:470,split?21:25,max,c,'sans-serif')
  let tx=full?940:split?x:pip?756:826
  label(read('timerLabel').toUpperCase(),tx,full?540:split?413:pip?452:323,22,270,c,'sans-serif')
  label(read('time'),tx,full?643:split?536:pip?575:462,full?102:split||pip?122:138,full?290:split?500:354,c)
@@ -906,6 +992,7 @@ function draw(){
  label(read('total'),split?1076:1050,full?694:648,22,160)
  box(x,full?680:679,split?546:full?950:1184,9,'#394147')
  box(x,full?680:679,(split?546:full?950:1184)*s.h.length/q.length,9,c)
+ overlays(1280,720,c)
  if(recorder)$('duration').textContent=(pauseTime?'Paused ':'● REC ')+fmt(Math.floor(((pauseTime||Date.now())-started-frozen)/1000))
 }
 function release(stream){stream?.getTracks().forEach(t=>t.stop())}

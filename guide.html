@@ -117,6 +117,13 @@ C,Hanging knee raise,3,12</pre>
 <li>Run the workout from the main window. The TV follows every set, rest and interval.</li>
 </ol>
 <p>Prefer a slim strip along the bottom of the screen? <b>Studio › Open bar ↗</b> opens the <b>bar</b>: current exercise (green), what’s next (red), the rest timer and a session strip on top, one segment per set. <b>Studio › Accent</b> changes the colour.</p>
+<p><b>Show your progress on stream</b> (Studio › On stream, each off until you tick it):</p>
+<ul>
+<li><b>To beat</b>: under the exercise, what you lifted on this set last time and your goal, e.g. “Last time 8 reps × 50 kg · Goal 8 reps × 70 kg”.</li>
+<li><b>New best banner</b>: for 7 seconds after you log a set that beats your heaviest for that exercise (more reps at the same weight counts too). The first time you do an exercise there is nothing to beat, so no banner.</li>
+<li><b>Summary card</b>: when the workout is finished, a card with time, sets, volume, new bests and the change since the last workout of that day. A good closing shot.</li>
+</ul>
+<p>They show on the TV window, the bar and recorded clips. They use your saved history, so they appear once you have finished workouts.</p>
 
 <h2 id="remote"><span class="n">7.</span> Control it from your phone</h2>
 <p>Keep the computer on the TV or stream and run the workout from your phone. This uses a small program, <code>serve.py</code>, on the computer.</p>
@@ -181,6 +188,7 @@ C,Hanging knee raise,3,12</pre>
 <h2 id="privacy"><span class="n">11.</span> Privacy and safety</h2>
 <ul>
 <li>Your workouts, records and clips stay on your device. Nothing is uploaded unless you stream it.</li>
+<li>Your weights only appear on stream if you tick them in <b>Studio › On stream</b> (or tap Show last load). The broadcast window receives just those lines, not your history.</li>
 <li><b>Never show the serve.py terminal, its links or a pairing QR code on stream.</b> Anyone with the remote link on your Wi-Fi can change the workout. If one was shown: run <code>python3 serve.py --new-link</code>, or tap “New QR code” on the camera page, and pair again.</li>
 <li>Use serve.py only on your own trusted Wi-Fi, never on public Wi-Fi.</li>
 <li>Ask people before they appear on camera, especially in a shared gym, and check the gym’s filming rules.</li>
