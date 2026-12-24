@@ -117,6 +117,11 @@ public class MainActivity extends Activity {
   @JavascriptInterface public void coachSpeak(String text,double rate,double volume){
    if(text!=null&&text.length()<=200)runOnUiThread(()->speakLocal(text,(float)rate,(float)volume));
   }
+  /** The website's address through the phone's share sheet. */
+  @JavascriptInterface public void shareSite(){
+   runOnUiThread(()->{try{startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain")
+     .putExtra(Intent.EXTRA_TEXT,"Belle\u2019s n\u2019 Barz TV: workout timer and big screen. https://aol529.github.io/bellesnbarz-tv/"),"Share"));}catch(Exception ignored){}});
+  }
   @JavascriptInterface public void coachStop(){
    runOnUiThread(()->{waiting=null;if(speech!=null)speech.stop();});
   }

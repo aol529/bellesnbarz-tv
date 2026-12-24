@@ -227,7 +227,7 @@ meter::-webkit-meter-optimum-value{background:var(--lime)}
 </div>
 <div id=viewHistory hidden><details id=historyPanel><summary>Workout history</summary><div id=sessions></div><button id=exportLog>Export history & targets</button><p><label>Merge a backup<input type=file id=importLog accept=".json,application/json"></label></p><p id=importNote role=status></p></details>
 </div>
-<p id=status></p><p id=siteLink hidden><a class=btn href="https://aol529.github.io/bellesnbarz-tv/" target=_blank rel=noopener>Open the website ↗</a></p></main><div id=stage></div>
+<p id=status></p><p id=siteLink hidden><a class=btn href="https://aol529.github.io/bellesnbarz-tv/" target=_blank rel=noopener>Open the website ↗</a> <button type=button id=shareSite>Share</button></p></main><div id=stage></div>
 <canvas id=mix width=1280 height=720 hidden></canvas><video muted playsinline id=lens hidden></video>
 <div id=deck><div class=row><button id=studioTab>Studio</button><b id=duration></b></div>
 <div id=mediaPanel hidden>
@@ -1070,7 +1070,10 @@ $('shape').onchange=e=>{s.shape=e.target.value;commit(true)}
 mediaReady=true
 if(tv&&lan&&!opener)s=null;if(s)refresh();setInterval(()=>{if(s&&(!tv||last))render()},200)
 const native=!!window.BnbFiles
-if(native)document.getElementById('siteLink').hidden=false // the app points to its website
+if(native){ // the app points to its website and can share it
+ document.getElementById('siteLink').hidden=false
+ document.getElementById('shareSite').onclick=()=>window.BnbFiles.shareSite()
+}
 let currentPage='Train',pendingFile=null
 const pages=['Train','Plan','Studio','Progress','History']
 function showPage(name){
