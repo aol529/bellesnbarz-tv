@@ -49,7 +49,7 @@ section{border:1px solid #3e4548;background:linear-gradient(115deg,#22292c,#181c
 .bar .solo .bottom{display:none}.bar .solo #exercise{font-size:3.3cqw!important}
 .bar .timer{order:3;flex:none;width:17cqw;align-self:stretch;display:grid;align-content:center}
 .bar #time{font-size:4.3cqw!important;line-height:1}.bar #time.idle{color:#ffffff55}
-#beat{margin-top:1.2cqw;font:600 1.75cqw system-ui;color:var(--lime)}#beat:empty{display:none}.bar #beat{display:none}
+#beat{white-space:pre-line;line-height:1.4;margin-top:1.2cqw;font:600 1.75cqw system-ui;color:var(--lime)}#beat:empty{display:none}.bar #beat{display:none}
 #best{position:absolute;left:50%;top:16%;translate:-50% 0;z-index:3;display:flex;gap:1.4cqw;align-items:center;padding:.8cqw 2.4cqw;border-radius:.7cqw;background:var(--lime);color:#101315;font:700 2.3cqw Oswald,sans-serif;text-transform:uppercase;white-space:nowrap;box-shadow:0 1cqw 3cqw #000a;animation:pop .35s}
 #best b{font:inherit;padding-right:1.4cqw;border-right:2px solid #10131555}#best[hidden]{display:none}
 @keyframes pop{from{scale:.6;opacity:0}}
@@ -59,7 +59,7 @@ section{border:1px solid #3e4548;background:linear-gradient(115deg,#22292c,#181c
 .sum b{font:700 4.4cqw/1 Oswald,sans-serif}.sum small{font:bold 1.4cqw system-ui;letter-spacing:.1em;text-transform:uppercase;color:#c8ced2}
 .sum p{margin:0;font:600 2cqw system-ui;color:#d0d7da}.sum p:empty{display:none}
 .bar .sum{display:none}.bar .summary #following{color:#fff;font-size:1.3cqw;white-space:normal;line-height:1.25}.bar .summary #total{display:none}.bar .summary .bottom{flex:1.6}.bar #best{top:50%;left:auto;right:19cqw;translate:0 -50%;font-size:1.7cqw;padding:.6cqw 1.6cqw}
-#sesh,#cur{display:none}.bar #sesh{display:block;margin-top:.2cqw;color:#9aa3a8}
+#sesh,#cur{display:none}.bar #sesh{display:block;white-space:nowrap;margin-top:.2cqw;color:#9aa3a8}
 .bar .track{top:0;bottom:auto;left:0;right:0;height:.55cqw;background:#ffffff30;-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(100% / var(--n) - .2cqw),transparent 0 calc(100% / var(--n)));mask:repeating-linear-gradient(90deg,#000 0 calc(100% / var(--n) - .2cqw),transparent 0 calc(100% / var(--n)))}
 .bar #cur{display:block;position:absolute;top:0;height:100%;background:#ffffffb8;animation:glow 1.6s ease-in-out infinite alternate}
 @keyframes glow{from{opacity:.45}}
@@ -186,8 +186,8 @@ meter::-webkit-meter-optimum-value{background:var(--lime)}
 <strong id=obsSize></strong><span id=clipSize></span></div><div id=preview></div>
 <div class=row><label>Accent <select id=color><option value="#ceff57">Lime</option><option value="#ffad67">Amber</option><option value="#69dcff">Ice</option><option value="#ff94b6">Rose</option></select></label>
 <button id=loadToggle>Show last load</button></div>
-<fieldset id=extras><legend>On stream · your numbers, off until you switch them on</legend>
-<label class=snd><input type=checkbox id=xBeat> To beat: last time and goal under the exercise</label>
+<fieldset id=extras><legend>On stream · your numbers</legend>
+<label class=snd><input type=checkbox id=xBeat> Last session, best and goal under the exercise</label>
 <label class=snd><input type=checkbox id=xBest> New best banner when a set beats your best</label>
 <label class=snd><input type=checkbox id=xCard> End-of-workout summary card</label></fieldset>
 <p id=studioHelp>Preview updates live. Double-click the broadcast window for fullscreen.</p>
@@ -283,7 +283,7 @@ function compact(c,layout){
  if(!s||!$('exercise')){label('Waiting for workout',36,120,45,620);ctx.restore();return}
  const read=id=>$(id).textContent
  const wide=layout==='wide',side=layout==='side',inset=layout==='inset'
- if(wide){picture(0,0,720,H);box(0,0,720,86,'#101417ed');box(0,H-(v?533:332),720,v?533:332,'#101417eb')}
+ if(wide){picture(0,0,720,H);box(0,0,720,86,'#101417ed');box(0,H-(v?533:352),720,v?533:352,'#101417eb')}
  if(side)picture(0,85,720,v?630:282)
  if(inset){
   box(34,103,652,v?536:238,c)
@@ -292,7 +292,7 @@ function compact(c,layout){
  box(36,35,8,30,c)
  label('BELLE’S N’ BARZ TV',56,62,32,287)
  label(read('title'),365,60,21,302,'#d4dbdf','sans-serif')
- let plain=layout==='stats', y=plain?(v?236:159):(v?799:425)
+ let plain=layout==='stats', y=plain?(v?236:159):(v?799:392)
  label(read('mode').toUpperCase(),36,y,24,624,c,'sans-serif')
  let title=read('exercise').toUpperCase()
  let cut=title.split('').map((a,i)=>a===' '?i:0).filter(Boolean).sort((a,b)=>Math.abs(a-title.length/2)-Math.abs(b-title.length/2))[0]
@@ -301,8 +301,9 @@ function compact(c,layout){
  lines.forEach((line,i)=>label(line,36,y+size*(i+1)+10,size,620))
  let base=y+lines.length*size+53
  let beat=read('beat')
- label(read('target')+(!v&&beat?'  ·  '+beat:''),36,base,26,615,'#d2dbe1','sans-serif')
- if(v&&beat)label(beat,36,base+42,24,615,c,'sans-serif')
+ let tight=!v&&!plain,marks=beat?beat.split('\n'):[]   // square with a camera: small lines above the clock
+ label(read('target'),36,tight?base-10:base,tight?22:26,615,'#d2dbe1','sans-serif')
+ marks.forEach((t,j)=>label(t,36,tight?base+12+j*21:base+32+j*25,tight?18:21,615,c,'sans-serif'))
  let ty=plain?(v?858:503):v?1066:584
  if(plain){
   label(read('timerLabel').toUpperCase(),36,ty-(v?204:124),23,600,c,'sans-serif')
@@ -314,7 +315,7 @@ function compact(c,layout){
  const foot=v?1128:630
  box(36,foot-32,625,2,'#596065')
  label(read('cue').toUpperCase(),36,foot,18,180,c,'sans-serif')
- label(read('total'),490,foot,18,171)
+ label(read('total'),400,foot,18,261)
  label(read('following'),36,foot+41,31,620)
  box(36,foot+60,625,8,'#42484c')
  box(36,foot+60,625*s.h.length/q.length,8,c)
@@ -422,7 +423,7 @@ if(left){phase='Rest · '+phase;name='Next · '+name;sub='Target · '+x.r+' reps
 let cueKey=left?'r'+i:'',cueLen=left?s.r:0
 if(interval){let at=where(interval,Math.max(0,now-interval[3])),n=interval[5]||1;if(at.done){phase='Intervals complete';left=0;name='Done';cueKey='idone'}else{let [k,len,j,set]=at.ph;phase=(k==='Get ready'?'Starting':'Round '+j+' / '+interval[2])+(n>1?' · Set '+set+' / '+n:'');left=at.left;name=k;cueKey='i'+at.i;cueLen=len}sub='Resume · '+x.n}
 if(!x)sub=s.stopped?i+' of '+q.length+' sets logged':'All sets logged';if(s.paused)phase='Paused · '+phase
-let clock=fmt(left||elapsed),count=i+' / '+q.length+' sets'
+let clock=fmt(left||elapsed),count=i+' / '+q.length+' sets',tally=s.h.reduce((sum,v)=>sum+v.r,0)+' total reps'
 let accent=s.color||'#ceff57'
 document.body.style.setProperty('--lime',accent)
 let key=JSON.stringify([phase,name,sub,count,s.d,x?.r,s.show,s.h.at(-1),accent,!!s.start,s.ext?.beat,s.ext?.best?.text,s.ext?.card])
@@ -446,11 +447,11 @@ $('target').textContent=interval?interval[0]+'s work / '+interval[1]+'s recovery
 $('timerLabel').textContent=s.paused?'Paused':left?interval?'Remaining':'Rest':s.finish?'Total time':s.start?'Elapsed':'Ready'
 $('cue').textContent=interval?'Resume':left?'Completed':!x?'Finished':next?'On deck':'Final set'
 $('following').textContent=interval?x.n:left?q[i-1]?.n:!x?days[s.d].split(' · ')[1]:next?.n||'Finish strong'
-$('total').textContent=count
+$('total').textContent=s.start&&!bar?tally+' · '+count:count   // viewers see the reps add up; the bar has them beside the session time
 $('fill').style.width=(100*i/q.length)+'%'
 $('cur').hidden=!x;$('cur').style.left=(100*i/q.length)+'%';$('cur').style.width=(100/q.length)+'%'
 $('beat').textContent=s.ext?.beat&&!interval?s.ext.beat:''
-if(bar&&$('beat').textContent)$('target').textContent+='  ·  '+$('beat').textContent
+if(bar&&$('beat').textContent){$('target').textContent+='  ·  '+$('beat').textContent.replace('Last session','Last').split('\n').reverse().join('  ·  ');if($('target').textContent.length>58)$('target').style.fontSize='.95cqw'}
 if(s.ext?.best)$('bestText').textContent=s.ext.best.text
 if(s.ext?.card){$('sumDelta').textContent=s.ext.card.delta
  if(bar){$('cue').textContent='Summary';$('following').textContent=[s.ext.card.sets+' sets',s.ext.card.vol?num(s.ext.card.vol)+' kg':s.ext.card.reps+' reps',s.ext.card.bests+' new '+(s.ext.card.bests===1?'best':'bests'),s.ext.card.delta].filter(Boolean).join('  ·  ')}}
@@ -465,11 +466,11 @@ if(bar){   // bar: the big clock is the rest timer only; the session is the stri
  $('timerLabel').textContent=s.paused?'Paused':interval?name:left?'Rest':s.finish?'Total time':'Next rest'
  $('time').textContent=counting?clock:s.finish?fmt(elapsed):fmt(s.r||0)
  $('time').className=counting||s.finish?'':'idle'
- $('sesh').textContent=s.finish?'':'Session '+fmt(elapsed)}
+ $('sesh').textContent=s.finish?'':'Session '+fmt(elapsed)+(s.start?' · '+tally.replace('total ',''):'')}
 syncShape()
 if(tv)return
-$('phase').textContent=phase;$('move').textContent=name;$('elapsed').textContent=fmt(elapsed);$('clock').textContent=clock;$('next').textContent=x?sub:s.stopped?sub:'All sets logged';$('count').textContent=count;$('bar').value=i/q.length
-$('action').textContent=interval?'Exit intervals':left?'Skip rest':!x?'Restart':s.start?'Complete set':'Start workout'
+$('phase').textContent=phase;$('move').textContent=name;$('elapsed').textContent=fmt(elapsed);$('clock').textContent=clock;$('next').textContent=x?sub:s.stopped?sub:'All sets logged';$('count').textContent=s.start?tally+' · '+count:count;$('bar').value=i/q.length
+$('action').textContent=interval?'Exit intervals':left?'Skip rest':!x?'Restart':s.start?'Set done':'Start workout'
 $('action').disabled=!!s.paused;$('pauseBtn').disabled=!s.start||!x;$('pauseBtn').textContent=s.paused?'Resume':'Pause';$('undo').disabled=!i||!!interval||!!s.paused;$('hi').disabled=!x||!!interval||!!left||!!s.paused
 let what=interval?'intervals':left?'rest':'workout';$('tStop').textContent='Stop '+what;$('tRestart').textContent='Restart '+what
 $('tStop').disabled=!s.start||!!s.finish;$('tRestart').disabled=!s.start;$('tReset').disabled=!s.start
@@ -801,18 +802,25 @@ if(!tv){
 // Stream extras: the controller sends the display only these few lines, never the journal.
 const bestOf=(a,b)=>(b.kg??0)>(a.kg??0)||((b.kg??0)===(a.kg??0)&&b.r>a.r)?b:a
 const beats=(a,b)=>bestOf(b,a)===a&&a!==b&&((a.kg??0)!==(b.kg??0)||a.r!==b.r)
+// "8, 8, 6 × 50 kg", or "8 × 50, 8 × 52.5 kg" when the load changed, or "12, 12 reps" with no load.
+function setList(sets){
+ if(sets.every(t=>t.kg==null))return sets.map(t=>t.r).join(', ')+' reps'
+ if(sets.every(t=>t.kg===sets[0].kg))return sets.map(t=>t.r).join(', ')+' × '+num(sets[0].kg)+' kg'
+ return sets.map(t=>t.r+' × '+num(t.kg??0)).join(', ')+' kg'
+}
 function extras(){
- let f=s.xs||{},e={}
+ let f={beat:true,...s.xs},e={}
  if(tv||!(f.beat||f.best||f.card)||!s.plans)return e
  queue()
  let i=s.h.length,x=s.stopped?undefined:q[i],same=n=>t=>keyName(t.n)===keyName(n)
  let done=journal.sessions.filter(a=>a.complete&&a.id!==s.sid)
  let logged=s.h.map((h,j)=>({n:q[j].n,b:q[j].b,j:q[j].j,r:h.r,kg:h.kg===''||h.kg==null?null:Number(h.kg)}))
  if(f.beat&&x&&!s.int){
-  let prev=done.find(a=>a.sets.some(same(x.n))),sets=prev?.sets.filter(same(x.n))
-  let m=sets&&(sets.find(t=>t.j===x.j&&t.b===x.b)||sets.find(t=>t.j===x.j)),g=goalFor(x.n),bits=[]
-  if(m)bits.push('Last time '+result(m));if(g)bits.push('Goal '+result(g))
-  if(bits.length)e.beat=bits.join('  ·  ')
+  // Two lines: every set of the last session with this exercise, then the best ever (today included) and the goal.
+  let last=done.find(a=>a.sets.some(same(x.n)))?.sets.filter(same(x.n)),g=goalFor(x.n)
+  let all=[...done.flatMap(a=>a.sets.filter(same(x.n))),...logged.filter(same(x.n))],top=[]
+  if(all.length)top.push('Best '+result(all.reduce(bestOf)));if(g)top.push('Goal '+result(g))
+  e.beat=[last?'Last session '+setList(last):'First time on this exercise',top.join('  ·  ')].filter(Boolean).join('\n')
  }
  if(f.best&&i&&!s.stopped){
   let t=logged[i-1],before=[...done.flatMap(a=>a.sets.filter(same(t.n))),...logged.slice(0,i-1).filter(same(t.n))]
@@ -842,7 +850,7 @@ else if(lan){async function poll(){try{let r=await fetch(url,{cache:'no-store'})
 }else{
 $('color').onchange=e=>{s.color=e.target.value;commit(true)}
 $('loadToggle').onclick=()=>{s.show=!s.show;commit(true)}
-for(let [id,k] of [['xBeat','beat'],['xBest','best'],['xCard','card']]){$(id).checked=!!s.xs?.[k];$(id).onchange=e=>{s.xs={...s.xs,[k]:e.target.checked};commit(true)}}
+for(let [id,k] of [['xBeat','beat'],['xBest','best'],['xCard','card']]){$(id).checked=s.xs?.[k]??k==='beat';$(id).onchange=e=>{s.xs={...s.xs,[k]:e.target.checked};commit(true)}}
 $('appNote').hidden=location.host!=='appassets.androidplatform.net'
 $('camLine').hidden=location.host==='appassets.androidplatform.net'   // the camera page is for the computer, not the app
 days.forEach((d,i)=>$('day').add(new Option(d,i)))
@@ -979,8 +987,8 @@ function draw(){
  let size=full?59:split?59:pip?67:85
  lines.forEach((t,j)=>label(t,x,y+size*(j+1)+8,size,max))
  let beat=read('beat')
- label(read('target')+(full&&beat?'  ·  '+beat:''),x,full?650:split?349:425,29,max,'#d4dadd','sans-serif')
- if(beat&&!full)label(beat,x,split?384:470,split?21:25,max,c,'sans-serif')
+ label(read('target')+(full&&beat?'  ·  '+beat.replace('\n','  ·  '):''),x,full?650:split?(beat?324:349):425,29,max,'#d4dadd','sans-serif')
+ if(beat&&!full)beat.split('\n').forEach((t,j)=>label(t,x,(split?351:466)+j*(split?24:33),split?20:25,max,c,'sans-serif'))
  let tx=full?940:split?x:pip?756:826
  label(read('timerLabel').toUpperCase(),tx,full?540:split?413:pip?452:323,22,270,c,'sans-serif')
  label(read('time'),tx,full?643:split?536:pip?575:462,full?102:split||pip?122:138,full?290:split?500:354,c)
@@ -989,7 +997,7 @@ function draw(){
   label(read('cue').toUpperCase(),x,647,21,140,c,'sans-serif')
   label(read('following'),x+153,648,29,split?230:760)
  }
- label(read('total'),split?1076:1050,full?694:648,22,160)
+ read('total').split(' · ').forEach((t,j,all)=>label(t.toUpperCase(),split?1076:1050,(full?694:648)-(all.length-1-j)*(full?22:26)+(all.length>1?(full?5:12):0),22,160))
  box(x,full?680:679,split?546:full?950:1184,9,'#394147')
  box(x,full?680:679,(split?546:full?950:1184)*s.h.length/q.length,9,c)
  overlays(1280,720,c)
